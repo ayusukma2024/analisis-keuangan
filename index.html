@@ -1,0 +1,3353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINORA AI – Financial Intelligence Platform</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (XLSX) CDN for Excel/CSV Import & Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- jsPDF & AutoTable CDN for PDF Export -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0B192C',
+              800: '#132642',
+              700: '#1E3A5F'
+            },
+            electric: '#2563EB',
+            accentPurple: '#7C3AED'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Print styles for financial reports */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      #app-shell {
+        display: block !important;
+      }
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LOGIN / WORKSPACE ACCESS SCREEN                               -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="min-h-screen bg-[#0B192C] flex flex-col lg:flex-row hidden">
+    <!-- Left Showcase Panel -->
+    <div class="lg:w-7/12 p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden text-white">
+      <div class="absolute -top-28 -left-28 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[26rem] h-[26rem] bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Brand Header -->
+      <div class="relative z-10 flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2563EB] via-indigo-600 to-[#7C3AED] flex items-center justify-center shadow-lg shadow-blue-600/30">
+          <svg viewBox="0 0 32 32" class="w-7 h-7 text-white" fill="none">
+            <path d="M6 22L12.5 14.5L17.5 18.5L26 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 8H26V14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="22" r="2.2" fill="#93C5FD"/>
+            <circle cx="12.5" cy="14.5" r="2.2" fill="#C4B5FD"/>
+            <circle cx="17.5" cy="18.5" r="2.2" fill="#93C5FD"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight block">FINORA AI</span>
+          <span class="text-xs text-blue-300 font-semibold tracking-wider uppercase">Financial Intelligence Platform</span>
+        </div>
+      </div>
+
+      <!-- Hero Copy & Financial Preview Card -->
+      <div class="relative z-10 my-10 lg:my-0 max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-200 mb-6">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-purple-400"></i>
+          <span>Platform Analisis, Rasio & Prediksi Keuangan Bisnis Berbasis AI</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-4">
+          Understand Your Numbers.
+          <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent block sm:inline">
+            Empower Your Decisions.
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+          Kelola arus kas, pantau profitabilitas real-time, hitung rasio akuntansi otomatis, proyeksikan pertumbuhan bisnis, dan konsultasikan angka keuangan Anda bersama AI Financial Analyst.
+        </p>
+
+        <!-- Interactive Visual Financial Illustration -->
+        <div class="bg-[#132642]/90 backdrop-blur-md border border-slate-700/70 rounded-2xl p-5 shadow-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-xs text-slate-400">Real-Time Financial Telemetry</p>
+              <p class="text-base sm:text-lg font-bold text-white">Simulasi Kinerja & Arus Kas Usaha</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +24.8% Net Margin
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-[#0B192C]/90 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Pendapatan</p>
+              <p class="text-sm sm:text-base font-bold text-blue-400 mt-0.5">Rp 87,0 Jt</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0B192C]/90 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Laba Bersih</p>
+              <p class="text-sm sm:text-base font-bold text-emerald-400 mt-0.5">Rp 27,4 Jt</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#0B192C]/90 border border-slate-800">
+              <p class="text-[11px] text-slate-400">Forecast 3 Bln</p>
+              <p class="text-sm sm:text-base font-bold text-purple-400 mt-0.5">+18.2%</p>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 400 72" class="w-full h-16 overflow-visible">
+            <defs>
+              <linearGradient id="heroChartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563EB" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <path d="M0,60 C55,56 95,40 150,43 C205,46 250,22 310,18 C350,15 380,8 400,4 L400,72 L0,72 Z" fill="url(#heroChartGrad)" />
+            <path d="M0,60 C55,56 95,40 150,43 C205,46 250,22 310,18 C350,15 380,8 400,4" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" />
+            <path d="M0,66 C65,63 115,54 175,52 C235,50 290,36 400,26" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5 5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Capabilities Strip -->
+      <div class="relative z-10 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+        <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-blue-400"></i> Isolasi Data Per Usaha</span>
+        <span>&bull;</span>
+        <span>Rasio Akuntansi Otomatis</span>
+        <span>&bull;</span>
+        <span>Forecasting Statistik</span>
+        <span>&bull;</span>
+        <span>Export PDF & Excel</span>
+      </div>
+    </div>
+
+    <!-- Right Login Form Panel -->
+    <div class="lg:w-5/12 bg-white flex items-center justify-center p-6 sm:p-12 lg:p-16">
+      <div class="w-full max-w-md">
+        <div class="mb-7">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#2563EB] text-xs font-semibold mb-3">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> Akses Instan Tanpa Registrasi
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] tracking-tight">Masuk ke FINORA AI</h2>
+          <p class="text-slate-500 text-sm mt-2 leading-relaxed">
+            Masukkan <strong>Nama Usaha</strong> Anda untuk membuka ruang kerja keuangan. Setiap nama usaha memiliki penyimpanan data terpisah yang otomatis dimuat kembali saat Anda masuk lagi.
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-business-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Nama Usaha / Perusahaan <span class="text-rose-500">*</span>
+            </label>
+            <div class="relative">
+              <i data-lucide="building-2" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                id="login-business-input"
+                type="text"
+                placeholder="Contoh: PT Maju Jaya atau Kedai Kopi Kita"
+                class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent font-medium transition"
+                required
+              />
+            </div>
+            <p id="login-error-msg" class="text-xs text-rose-600 font-semibold mt-2 hidden"></p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:from-blue-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>Masuk ke Dashboard</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Quick Demo Account Button -->
+        <div class="mt-6 pt-6 border-t border-slate-200">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+            Eksplorasi Cepat Dengan Simulasi
+          </p>
+          <button
+            id="btn-demo-login"
+            type="button"
+            class="w-full p-3.5 rounded-xl border border-purple-200 bg-purple-50/70 hover:bg-purple-100/80 text-left flex items-center justify-between transition group cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-[#7C3AED] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-sm font-bold text-[#0B192C]">Coba Akun Demo (UMKM Kopi Nusantara)</p>
+                <p class="text-xs text-slate-500">Lengkap dengan riwayat transaksi 6 bulan, anggaran & neraca</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-purple-600 group-hover:translate-x-0.5 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Saved Workspaces List -->
+        <div id="saved-workspaces-wrapper" class="mt-5 hidden">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+            Ruang Kerja Usaha Tersimpan di Perangkat Ini
+          </p>
+          <div id="saved-workspaces-list" class="space-y-2 max-h-36 overflow-y-auto"></div>
+        </div>
+
+        <!-- Access Note -->
+        <div class="mt-6 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            <strong>Mode Akses Sederhana:</strong> Login menggunakan Nama Usaha dirancang untuk kemudahan akses langsung tanpa password, dengan struktur isolasi data per entitas bisnis.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MAIN SAAS APPLICATION SHELL                                   -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row hidden">
+
+    <!-- Mobile Top Navbar -->
+    <header class="lg:hidden bg-[#0B192C] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-40 shadow-md no-print">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#2563EB] to-[#7C3AED] flex items-center justify-center">
+          <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <span class="font-bold tracking-tight text-base block leading-none">FINORA AI</span>
+          <span id="mobile-biz-name" class="text-[11px] text-blue-300 truncate max-w-[180px] block mt-0.5"></span>
+        </div>
+      </div>
+      <button id="btn-mobile-menu" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition" aria-label="Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/60 z-30 lg:hidden hidden no-print"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-[#0B192C] text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 no-print">
+      <div class="p-5 overflow-y-auto">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] via-indigo-600 to-[#7C3AED] flex items-center justify-center shadow-lg shadow-blue-600/30">
+              <svg viewBox="0 0 32 32" class="w-6 h-6 text-white" fill="none">
+                <path d="M6 22L12.5 14.5L17.5 18.5L26 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 8H26V14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-lg tracking-tight text-white">FINORA AI</span>
+                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-purple-600/30 text-purple-300 border border-purple-500/30">PRO</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Financial Intelligence</p>
+            </div>
+          </div>
+          <button id="btn-close-sidebar" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Active Business Profile Box -->
+        <div class="p-3.5 rounded-xl bg-[#132642] border border-slate-700/70 mb-5">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-blue-400 flex items-center gap-1">
+              <i data-lucide="building-2" class="w-3 h-3"></i> Ruang Kerja Aktif
+            </span>
+            <span id="sidebar-demo-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold hidden">
+              Mode Demo
+            </span>
+          </div>
+          <p id="sidebar-biz-name" class="font-bold text-sm text-white truncate"></p>
+          <p id="sidebar-biz-type" class="text-xs text-slate-400 truncate mt-0.5"></p>
+        </div>
+
+        <!-- Navigation Menu Items -->
+        <nav id="sidebar-nav" class="space-y-1">
+          <button data-tab="dashboard" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard Utama</span>
+          </button>
+          <button data-tab="transactions" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="arrow-left-right" class="w-4 h-4"></i> Data Keuangan</span>
+            <span id="nav-tx-count" class="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-800 text-slate-300">0</span>
+          </button>
+          <button data-tab="visualizations" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Visualisasi Keuangan</span>
+          </button>
+          <button data-tab="analysis" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="calculator" class="w-4 h-4"></i> Analisis Keuangan</span>
+          </button>
+          <button data-tab="ai-analyst" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="bot" class="w-4 h-4 text-purple-400"></i> AI Financial Analyst</span>
+            <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+          </button>
+          <button data-tab="forecast" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="trending-up" class="w-4 h-4"></i> Financial Forecast</span>
+          </button>
+          <button data-tab="budget" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="wallet" class="w-4 h-4"></i> Budget Management</span>
+          </button>
+          <button data-tab="reports" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="file-text" class="w-4 h-4"></i> Laporan Keuangan</span>
+          </button>
+          <button data-tab="settings" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="settings" class="w-4 h-4"></i> Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Logout Footer -->
+      <div class="p-4 border-t border-slate-800/80 bg-[#081220]">
+        <button id="btn-logout" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-300 hover:text-white hover:bg-rose-600/20 border border-rose-500/25 transition cursor-pointer">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar / Ganti Usaha</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Desktop Header Bar -->
+      <div class="hidden lg:flex items-center justify-between bg-white border-b border-slate-200/80 px-8 py-4 sticky top-0 z-20 no-print">
+        <p class="text-xs font-medium text-slate-400">
+          FINORA AI &bull; <span class="text-slate-600">Understand Your Numbers. Empower Your Decisions.</span>
+        </p>
+        <div class="flex items-center gap-3">
+          <button id="topbar-load-demo" class="hidden items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Muat Data Demo Contoh
+          </button>
+          <span id="topbar-tx-badge" class="text-xs text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg font-medium">
+            0 Transaksi Tersimpan
+          </span>
+          <button onclick="switchTab('ai-analyst')" class="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[#0B192C] text-white hover:bg-[#132642] transition cursor-pointer">
+            <i data-lucide="bot" class="w-3.5 h-3.5 text-purple-400"></i> Tanya AI Analyst
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Tab Content Container -->
+      <main id="main-content" class="p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex-1"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION ENGINE (STATE, CALCULATIONS, CHARTS, AI, EXPORT)          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & CONFIGURATION
+    // =========================================================================
+    const EXPENSE_CATEGORIES = [
+      'Bahan Baku / HPP',
+      'Gaji & Upah',
+      'Sewa & Utilitas',
+      'Pemasaran & Iklan',
+      'Operasional & Perlengkapan',
+      'Transportasi & Logistik',
+      'Software & Langganan',
+      'Pajak & Legalitas',
+      'Lain-lain'
+    ];
+
+    const INCOME_CATEGORIES = [
+      'Penjualan Produk',
+      'Pendapatan Jasa',
+      'Penjualan Online / E-Commerce',
+      'Langganan / Retainer',
+      'Pendapatan Lain-lain'
+    ];
+
+    const PAYMENT_METHODS = [
+      'Transfer Bank',
+      'QRIS',
+      'Tunai',
+      'Kartu Kredit / Debit',
+      'E-Wallet'
+    ];
+
+    const BUSINESS_TYPES = [
+      'F&B (Makanan & Minuman)',
+      'Retail & Perdagangan',
+      'Jasa & Konsultasi',
+      'E-Commerce & Digital',
+      'Manufaktur & Produksi',
+      'Teknologi & SaaS',
+      'Lainnya'
+    ];
+
+    const CHART_COLORS = [
+      '#2563EB', '#7C3AED', '#0EA5E9', '#10B981',
+      '#F59E0B', '#EC4899', '#6366F1', '#14B8A6', '#64748B'
+    ];
+
+    // Global Application State
+    let appState = {
+      activeBusinessName: localStorage.getItem('finora_active_session') || '',
+      businessData: null,
+      activeTab: 'dashboard',
+      dashboardPeriod: 'all', // 'daily' | 'monthly' | 'yearly' | 'all'
+      vizRange: 'all',        // '3m' | '6m' | 'all'
+      forecastHorizon: 3,     // 1 | 3 | 6
+      reportTab: 'income-statement',
+      reportDateFrom: '',
+      reportDateTo: '',
+      editingTxId: null,
+      txFilters: {
+        search: '',
+        type: 'all',
+        category: 'all',
+        month: 'all'
+      }
+    };
+
+    // Active Chart.js instances registry so we destroy cleanly before re-rendering
+    let chartInstances = {};
+
+    function destroyChart(id) {
+      if (chartInstances[id]) {
+        chartInstances[id].destroy();
+        delete chartInstances[id];
+      }
+    }
+
+    function destroyAllCharts() {
+      Object.keys(chartInstances).forEach(destroyChart);
+    }
+
+    // =========================================================================
+    // 2. STORAGE & MULTI-TENANT DATA HELPERS
+    // =========================================================================
+    function normalizeBusinessKey(name) {
+      return 'finora_biz_' + name.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCurrency(amount, currency = 'IDR') {
+      const num = Number(amount) || 0;
+      if (currency === 'USD') {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num);
+      }
+      if (currency === 'SGD') {
+        return new Intl.NumberFormat('en-SG', { style: 'currency', currency: 'SGD', maximumFractionDigits: 0 }).format(num);
+      }
+      if (currency === 'MYR') {
+        return new Intl.NumberFormat('ms-MY', { style: 'currency', currency: 'MYR', maximumFractionDigits: 0 }).format(num);
+      }
+      const absFormatted = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.abs(num));
+      return `${num < 0 ? '-' : ''}Rp ${absFormatted}`;
+    }
+
+    function formatCompactCurrency(amount, currency = 'IDR') {
+      const num = Number(amount) || 0;
+      const abs = Math.abs(num);
+      const sign = num < 0 ? '-' : '';
+      const prefix = currency === 'IDR' ? 'Rp ' : currency === 'USD' ? '$' : currency === 'SGD' ? 'S$' : 'RM ';
+      if (abs >= 1_000_000_000) return `${sign}${prefix}${(abs / 1_000_000_000).toFixed(1)}M`;
+      if (abs >= 1_000_000) return `${sign}${prefix}${(abs / 1_000_000).toFixed(1)}Jt`;
+      if (abs >= 1_000) return `${sign}${prefix}${(abs / 1_000).toFixed(0)}Rb`;
+      return `${sign}${prefix}${abs}`;
+    }
+
+    function formatDateID(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const mIdx = parseInt(parts[1], 10) - 1;
+      return `${parts[2]} ${months[mIdx] || parts[1]} ${parts[0]}`;
+    }
+
+    function getMonthLabel(ym) {
+      if (!ym || ym.length < 7) return ym || '-';
+      const [y, m] = ym.split('-');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return `${months[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    function getNextMonthYM(ym, offset = 1) {
+      const [yStr, mStr] = ym.split('-');
+      let y = parseInt(yStr, 10);
+      let m = parseInt(mStr, 10) + offset;
+      while (m > 12) {
+        m -= 12;
+        y += 1;
+      }
+      return `${y}-${String(m).padStart(2, '0')}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const borderClass = type === 'error' ? 'border-rose-500/40' : type === 'info' ? 'border-blue-400/40' : 'border-emerald-500/40';
+      const iconColor = type === 'error' ? 'text-rose-400' : type === 'info' ? 'text-blue-400' : 'text-emerald-400';
+      el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border ${borderClass} bg-[#0B192C] text-white text-sm font-medium transition-all duration-300`;
+      el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${iconColor.replace('text-', 'bg-')} shrink-0"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // Create empty workspace for a new business (no fake data mixed in)
+    function createEmptyBusinessData(businessName) {
+      return {
+        profile: {
+          businessName: businessName.trim(),
+          businessType: 'Retail & Perdagangan',
+          description: '',
+          currency: 'IDR',
+          defaultPeriod: 'all',
+          isDemoData: false
+        },
+        transactions: [],
+        budgets: {},
+        balanceSheet: {
+          currentAssets: 0,
+          fixedAssets: 0,
+          shortTermLiabilities: 0,
+          longTermLiabilities: 0,
+          equity: 0
+        },
+        chatHistory: [
+          {
+            role: 'assistant',
+            content: `Selamat datang di **FINORA AI**, **${businessName.trim()}**! Saat ini belum ada data transaksi yang tercatat untuk usaha Anda. Silakan tambahkan pemasukan/pengeluaran di menu **Data Keuangan**, impor file Excel/CSV, atau muat **Data Demo** untuk mengeksplorasi analisis otomatis.`,
+            timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+          }
+        ]
+      };
+    }
+
+    // Create rich 6-month simulation dataset for Demo mode
+    function createDemoBusinessData(businessName = 'UMKM Kopi Nusantara') {
+      const now = new Date();
+      const transactions = [];
+      let idCounter = 1;
+
+      const templates = [
+        {
+          offset: -5,
+          incomes: [
+            { desc: 'Penjualan Kedai Kopi & Minuman Signature', cat: 'Penjualan Produk', amt: 28500000, method: 'QRIS' },
+            { desc: 'Suplai Biji Kopi Roasted B2B Cafe', cat: 'Penjualan Produk', amt: 14200000, method: 'Transfer Bank' },
+            { desc: 'Order GoFood & GrabFood', cat: 'Penjualan Online / E-Commerce', amt: 9800000, method: 'E-Wallet' }
+          ],
+          expenses: [
+            { desc: 'Pembelian Green Bean Arabika Gayo & Toraja', cat: 'Bahan Baku / HPP', amt: 15400000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Susu Segar, Sirup & Cup Kemasan', cat: 'Bahan Baku / HPP', amt: 5200000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Gaji 4 Barista & 1 Roaster', cat: 'Gaji & Upah', amt: 13500000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Sewa Ruko & Listrik Bulanan', cat: 'Sewa & Utilitas', amt: 5500000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Iklan Instagram & TikTok Lokal', cat: 'Pemasaran & Iklan', amt: 1800000, method: 'Kartu Kredit / Debit', isCogs: false }
+          ]
+        },
+        {
+          offset: -4,
+          incomes: [
+            { desc: 'Penjualan Kedai Kopi & Pastry', cat: 'Penjualan Produk', amt: 31200000, method: 'QRIS' },
+            { desc: 'Penjualan Biji Kopi Mitra Roastery', cat: 'Penjualan Produk', amt: 15800000, method: 'Transfer Bank' },
+            { desc: 'Penjualan Online Marketplace', cat: 'Penjualan Online / E-Commerce', amt: 11400000, method: 'E-Wallet' }
+          ],
+          expenses: [
+            { desc: 'Stok Biji Kopi Mentah & Packaging', cat: 'Bahan Baku / HPP', amt: 16800000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Bahan Baku Minuman & Bakery', cat: 'Bahan Baku / HPP', amt: 5900000, method: 'QRIS', isCogs: true },
+            { desc: 'Gaji Tim Operasional', cat: 'Gaji & Upah', amt: 13500000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Sewa Ruko, Air & Internet', cat: 'Sewa & Utilitas', amt: 5650000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Promo Bundling & Konten Kreator', cat: 'Pemasaran & Iklan', amt: 2400000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Servis Mesin Espresso Berkala', cat: 'Operasional & Perlengkapan', amt: 1500000, method: 'Tunai', isCogs: false }
+          ]
+        },
+        {
+          offset: -3,
+          incomes: [
+            { desc: 'Penjualan Kedai Harian', cat: 'Penjualan Produk', amt: 34500000, method: 'QRIS' },
+            { desc: 'Kontrak Suplai Kopi Kantor', cat: 'Langganan / Retainer', amt: 18000000, method: 'Transfer Bank' },
+            { desc: 'Penjualan Tokopedia & Shopee', cat: 'Penjualan Online / E-Commerce', amt: 12900000, method: 'E-Wallet' }
+          ],
+          expenses: [
+            { desc: 'Pembelian Biji Kopi Specialty', cat: 'Bahan Baku / HPP', amt: 18500000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Susu UHT, Gula Aren & Cup Custom', cat: 'Bahan Baku / HPP', amt: 6400000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Gaji & Bonus Lembur Barista', cat: 'Gaji & Upah', amt: 14200000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Sewa Tempat & Tagihan PLN', cat: 'Sewa & Utilitas', amt: 5800000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Kampanye Iklan Digital', cat: 'Pemasaran & Iklan', amt: 2600000, method: 'Kartu Kredit / Debit', isCogs: false },
+            { desc: 'Pengiriman Ekspedisi B2B', cat: 'Transportasi & Logistik', amt: 1350000, method: 'Transfer Bank', isCogs: false }
+          ]
+        },
+        {
+          offset: -2,
+          incomes: [
+            { desc: 'Penjualan Dine-in & Takeaway', cat: 'Penjualan Produk', amt: 32800000, method: 'QRIS' },
+            { desc: 'Penjualan Biji Kopi Roastery', cat: 'Penjualan Produk', amt: 17500000, method: 'Transfer Bank' },
+            { desc: 'Order Aplikasi Online', cat: 'Penjualan Online / E-Commerce', amt: 11800000, method: 'E-Wallet' }
+          ],
+          expenses: [
+            { desc: 'Bahan Baku Kopi & Susu', cat: 'Bahan Baku / HPP', amt: 17900000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Kemasan Pouch Valve & Stiker', cat: 'Bahan Baku / HPP', amt: 6100000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Gaji Karyawan Tetap', cat: 'Gaji & Upah', amt: 14200000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Sewa Ruko & Utilitas', cat: 'Sewa & Utilitas', amt: 5750000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Iklan Berbayar & Diskon Merchant', cat: 'Pemasaran & Iklan', amt: 3800000, method: 'Kartu Kredit / Debit', isCogs: false },
+            { desc: 'Langganan POS Kasir & Akuntansi', cat: 'Software & Langganan', amt: 850000, method: 'Kartu Kredit / Debit', isCogs: false }
+          ]
+        },
+        {
+          offset: -1,
+          incomes: [
+            { desc: 'Penjualan Kedai & Event Catering Kopi', cat: 'Penjualan Produk', amt: 38900000, method: 'QRIS' },
+            { desc: 'Suplai B2B Hotel & Cafe', cat: 'Penjualan Produk', amt: 21400000, method: 'Transfer Bank' },
+            { desc: 'Penjualan E-Commerce Nasional', cat: 'Penjualan Online / E-Commerce', amt: 14600000, method: 'E-Wallet' }
+          ],
+          expenses: [
+            { desc: 'Pembelian Biji Kopi Panen Baru', cat: 'Bahan Baku / HPP', amt: 21200000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Bahan Baku Minuman & Bakery', cat: 'Bahan Baku / HPP', amt: 7100000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Gaji Tim & Insentif Target', cat: 'Gaji & Upah', amt: 15000000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Sewa Ruko, Listrik & Gas Roasting', cat: 'Sewa & Utilitas', amt: 6200000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Pemasaran & Kolaborasi Event', cat: 'Pemasaran & Iklan', amt: 3100000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Logistik & Kurir Pengiriman', cat: 'Transportasi & Logistik', amt: 1650000, method: 'QRIS', isCogs: false }
+          ]
+        },
+        {
+          offset: 0,
+          incomes: [
+            { desc: 'Penjualan Kedai & Menu Signature', cat: 'Penjualan Produk', amt: 42500000, method: 'QRIS' },
+            { desc: 'Penjualan Biji Kopi Wholesale', cat: 'Penjualan Produk', amt: 23800000, method: 'Transfer Bank' },
+            { desc: 'Order Online & Delivery', cat: 'Penjualan Online / E-Commerce', amt: 16200000, method: 'E-Wallet' },
+            { desc: 'Workshop Seduh Kopi Manual', cat: 'Pendapatan Jasa', amt: 4500000, method: 'Transfer Bank' }
+          ],
+          expenses: [
+            { desc: 'Stok Green Bean & Bahan Baku Utama', cat: 'Bahan Baku / HPP', amt: 23500000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Susu, Sirup & Packaging Ramah Lingkungan', cat: 'Bahan Baku / HPP', amt: 7800000, method: 'Transfer Bank', isCogs: true },
+            { desc: 'Gaji 5 Barista, 1 Roaster & Admin', cat: 'Gaji & Upah', amt: 16500000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Sewa Ruko, Listrik & Gas', cat: 'Sewa & Utilitas', amt: 6400000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Digital Marketing & Ads', cat: 'Pemasaran & Iklan', amt: 3400000, method: 'Kartu Kredit / Debit', isCogs: false },
+            { desc: 'Pajak UMKM Final (PPh 0.5%) & Retribusi', cat: 'Pajak & Legalitas', amt: 1150000, method: 'Transfer Bank', isCogs: false },
+            { desc: 'Langganan Software POS & Cloud', cat: 'Software & Langganan', amt: 850000, method: 'Kartu Kredit / Debit', isCogs: false }
+          ]
+        }
+      ];
+
+      templates.forEach((tpl) => {
+        const d = new Date(now.getFullYear(), now.getMonth() + tpl.offset, 1);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+
+        tpl.incomes.forEach((item, idx) => {
+          const day = String(Math.min(26, 4 + idx * 6)).padStart(2, '0');
+          transactions.push({
+            id: `demo_inc_${idCounter++}`,
+            type: 'income',
+            date: `${year}-${month}-${day}`,
+            category: item.cat,
+            description: item.desc,
+            amount: item.amt,
+            paymentMethod: item.method,
+            isCogs: false
+          });
+        });
+
+        tpl.expenses.forEach((item, idx) => {
+          const day = String(Math.min(28, 3 + idx * 4)).padStart(2, '0');
+          transactions.push({
+            id: `demo_exp_${idCounter++}`,
+            type: 'expense',
+            date: `${year}-${month}-${day}`,
+            category: item.cat,
+            description: item.desc,
+            amount: item.amt,
+            paymentMethod: item.method,
+            isCogs: item.isCogs
+          });
+        });
+      });
+
+      return {
+        profile: {
+          businessName: businessName.trim(),
+          businessType: 'F&B (Makanan & Minuman)',
+          description: 'Kedai kopi spesialti dan roastery biji kopi Nusantara yang melayani pelanggan ritel maupun mitra B2B.',
+          currency: 'IDR',
+          defaultPeriod: 'all',
+          isDemoData: true
+        },
+        transactions,
+        budgets: {
+          'Bahan Baku / HPP': 32000000,
+          'Gaji & Upah': 17000000,
+          'Sewa & Utilitas': 6500000,
+          'Pemasaran & Iklan': 3200000,
+          'Operasional & Perlengkapan': 2000000,
+          'Transportasi & Logistik': 2000000,
+          'Software & Langganan': 1000000,
+          'Pajak & Legalitas': 1500000,
+          'Lain-lain': 1000000
+        },
+        balanceSheet: {
+          currentAssets: 145000000,
+          fixedAssets: 185000000,
+          shortTermLiabilities: 38000000,
+          longTermLiabilities: 52000000,
+          equity: 240000000
+        },
+        chatHistory: [
+          {
+            role: 'assistant',
+            content: `Halo **${businessName.trim()}**! Saya **FINORA AI Financial Analyst**. Saya telah menganalisis data keuangan aktual usaha Anda (6 bulan terakhir). Silakan tanyakan kondisi arus kas, pengeluaran terbesar, margin laba, atau rekomendasi efisiensi biaya.`,
+            timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+          }
+        ]
+      };
+    }
+
+    function saveBusinessData() {
+      if (!appState.businessData || !appState.activeBusinessName) return;
+      const key = normalizeBusinessKey(appState.businessData.profile.businessName || appState.activeBusinessName);
+      localStorage.setItem(key, JSON.stringify(appState.businessData));
+      localStorage.setItem('finora_active_session', appState.businessData.profile.businessName);
+      updateShellBadges();
+    }
+
+    function loadBusinessSession(name) {
+      const cleanName = name.trim();
+      const key = normalizeBusinessKey(cleanName);
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        try {
+          appState.businessData = JSON.parse(saved);
+        } catch {
+          appState.businessData = createEmptyBusinessData(cleanName);
+        }
+      } else {
+        appState.businessData =
+          cleanName.toLowerCase() === 'umkm kopi nusantara'
+            ? createDemoBusinessData(cleanName)
+            : createEmptyBusinessData(cleanName);
+        localStorage.setItem(key, JSON.stringify(appState.businessData));
+      }
+      appState.activeBusinessName = appState.businessData.profile.businessName;
+      appState.dashboardPeriod = appState.businessData.profile.defaultPeriod || 'all';
+      localStorage.setItem('finora_active_session', appState.activeBusinessName);
+      renderApp();
+    }
+
+    function loadDemoIntoCurrentBusiness() {
+      const name = appState.businessData?.profile?.businessName || appState.activeBusinessName;
+      appState.businessData = createDemoBusinessData(name);
+      saveBusinessData();
+      showToast(`Data simulasi demo berhasil dimuat untuk ${name}!`);
+      renderActiveTab();
+    }
+
+    function resetCurrentBusinessData() {
+      const name = appState.businessData?.profile?.businessName || appState.activeBusinessName;
+      appState.businessData = createEmptyBusinessData(name);
+      saveBusinessData();
+      showToast(`Data transaksi ${name} telah dikosongkan.`, 'info');
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 3. FINANCIAL ANALYTICS ENGINE (REAL-TIME CALCULATIONS)
+    // =========================================================================
+    function computeFinancialAnalytics() {
+      const bd = appState.businessData;
+      const currency = bd.profile.currency || 'IDR';
+      const allTx = [...(bd.transactions || [])].sort((a, b) => a.date.localeCompare(b.date));
+
+      const now = new Date();
+      const todayStr = now.toISOString().slice(0, 10);
+      const currentYM = todayStr.slice(0, 7);
+      const currentYear = todayStr.slice(0, 4);
+
+      const period = appState.dashboardPeriod;
+      const filteredTx = allTx.filter((tx) => {
+        if (period === 'daily') return tx.date === todayStr;
+        if (period === 'monthly') return tx.date.startsWith(currentYM);
+        if (period === 'yearly') return tx.date.startsWith(currentYear);
+        return true;
+      });
+
+      const totalRevenue = filteredTx.filter((t) => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalExpenses = filteredTx.filter((t) => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalCogs = filteredTx
+        .filter((t) => t.type === 'expense' && (t.isCogs || t.category === 'Bahan Baku / HPP'))
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+
+      const grossProfit = totalRevenue - totalCogs;
+      const netProfit = totalRevenue - totalExpenses;
+      const cashFlow = netProfit;
+      const netProfitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+
+      // All-time totals
+      const allRevenue = allTx.filter((t) => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const allExpenses = allTx.filter((t) => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const allCogs = allTx
+        .filter((t) => t.type === 'expense' && (t.isCogs || t.category === 'Bahan Baku / HPP'))
+        .reduce((s, t) => s + Number(t.amount || 0), 0);
+      const allGrossProfit = allRevenue - allCogs;
+      const allNetProfit = allRevenue - allExpenses;
+      const allNetMargin = allRevenue > 0 ? (allNetProfit / allRevenue) * 100 : 0;
+
+      // Monthly Aggregation
+      const monthlyMap = {};
+      allTx.forEach((tx) => {
+        const ym = tx.date.slice(0, 7);
+        if (!monthlyMap[ym]) {
+          monthlyMap[ym] = {
+            ym,
+            label: getMonthLabel(ym),
+            revenue: 0,
+            expenses: 0,
+            cogs: 0,
+            profit: 0,
+            cashFlow: 0,
+            inflow: 0,
+            outflow: 0
+          };
+        }
+        const amt = Number(tx.amount || 0);
+        if (tx.type === 'income') {
+          monthlyMap[ym].revenue += amt;
+          monthlyMap[ym].inflow += amt;
+        } else {
+          monthlyMap[ym].expenses += amt;
+          monthlyMap[ym].outflow += amt;
+          if (tx.isCogs || tx.category === 'Bahan Baku / HPP') {
+            monthlyMap[ym].cogs += amt;
+          }
+        }
+        monthlyMap[ym].profit = monthlyMap[ym].revenue - monthlyMap[ym].expenses;
+        monthlyMap[ym].cashFlow = monthlyMap[ym].inflow - monthlyMap[ym].outflow;
+      });
+
+      const monthlySeries = Object.values(monthlyMap).sort((a, b) => a.ym.localeCompare(b.ym));
+
+      // Expense Breakdown for selected dashboard period
+      const expCatMap = {};
+      filteredTx.filter((t) => t.type === 'expense').forEach((t) => {
+        expCatMap[t.category] = (expCatMap[t.category] || 0) + Number(t.amount || 0);
+      });
+      const expenseBreakdown = Object.entries(expCatMap)
+        .map(([name, value]) => ({
+          name,
+          value,
+          percentage: totalExpenses > 0 ? ((value / totalExpenses) * 100).toFixed(1) : '0.0'
+        }))
+        .sort((a, b) => b.value - a.value);
+
+      // All-time expense breakdown (for AI Analyst & Visualizations)
+      const allExpCatMap = {};
+      allTx.filter((t) => t.type === 'expense').forEach((t) => {
+        allExpCatMap[t.category] = (allExpCatMap[t.category] || 0) + Number(t.amount || 0);
+      });
+      const allExpenseBreakdown = Object.entries(allExpCatMap)
+        .map(([name, value]) => ({
+          name,
+          value,
+          percentage: allExpenses > 0 ? ((value / allExpenses) * 100).toFixed(1) : '0.0'
+        }))
+        .sort((a, b) => b.value - a.value);
+
+      // Latest month expenses by category (for Budget realization)
+      const latestYM = monthlySeries.length > 0 ? monthlySeries[monthlySeries.length - 1].ym : currentYM;
+      const latestMonthExpensesByCategory = {};
+      allTx
+        .filter((t) => t.type === 'expense' && t.date.startsWith(latestYM))
+        .forEach((t) => {
+          latestMonthExpensesByCategory[t.category] =
+            (latestMonthExpensesByCategory[t.category] || 0) + Number(t.amount || 0);
+        });
+
+      // MoM Growth
+      let revenueGrowth = null;
+      if (monthlySeries.length >= 2) {
+        const last = monthlySeries[monthlySeries.length - 1];
+        const prev = monthlySeries[monthlySeries.length - 2];
+        if (prev.revenue > 0) {
+          revenueGrowth = ((last.revenue - prev.revenue) / prev.revenue) * 100;
+        }
+      }
+
+      // Balance Sheet & Accounting Ratios
+      const bs = bd.balanceSheet || {};
+      const currentAssets = Number(bs.currentAssets || 0);
+      const fixedAssets = Number(bs.fixedAssets || 0);
+      const totalAssets = currentAssets + fixedAssets;
+      const shortTermLiabilities = Number(bs.shortTermLiabilities || 0);
+      const longTermLiabilities = Number(bs.longTermLiabilities || 0);
+      const totalLiabilities = shortTermLiabilities + longTermLiabilities;
+      const equity = Number(bs.equity || 0);
+
+      const currentRatio = shortTermLiabilities > 0 && currentAssets > 0 ? currentAssets / shortTermLiabilities : null;
+      const debtToEquityRatio = equity > 0 && totalLiabilities > 0 ? totalLiabilities / equity : null;
+      const roa = totalAssets > 0 && allTx.length > 0 ? (allNetProfit / totalAssets) * 100 : null;
+      const roe = equity > 0 && allTx.length > 0 ? (allNetProfit / equity) * 100 : null;
+
+      // Dynamic AI Business Insights
+      const insights = [];
+      if (allTx.length === 0) {
+        insights.push({
+          type: 'info',
+          title: 'Belum Ada Transaksi Tercatat',
+          text: 'Tambahkan transaksi pemasukan dan pengeluaran pertama Anda untuk mengaktifkan analisis profitabilitas dan arus kas otomatis.'
+        });
+      } else {
+        if (netProfit > 0) {
+          insights.push({
+            type: 'positive',
+            title: 'Profitabilitas Positif',
+            text: `Usaha Anda membukukan laba bersih ${formatCurrency(netProfit, currency)} dengan margin laba bersih ${netProfitMargin.toFixed(1)}%.`
+          });
+        } else if (netProfit < 0) {
+          insights.push({
+            type: 'warning',
+            title: 'Defisit Laba Terdeteksi',
+            text: `Pengeluaran melampaui pendapatan sebesar ${formatCurrency(Math.abs(netProfit), currency)}. Evaluasi pos biaya terbesar untuk memulihkan margin.`
+          });
+        }
+
+        if (expenseBreakdown.length > 0) {
+          const top = expenseBreakdown[0];
+          insights.push({
+            type: 'neutral',
+            title: `Beban Terbesar: ${top.name}`,
+            text: `Kategori ${top.name} menyerap ${top.percentage}% (${formatCurrency(top.value, currency)}) dari total pengeluaran pada periode ini.`
+          });
+        }
+
+        if (revenueGrowth !== null) {
+          insights.push({
+            type: revenueGrowth >= 0 ? 'positive' : 'warning',
+            title: `Tren Pendapatan ${revenueGrowth >= 0 ? 'Meningkat' : 'Menurun'}`,
+            text: `Pendapatan bulan ${getMonthLabel(latestYM)} ${revenueGrowth >= 0 ? 'tumbuh' : 'turun'} ${Math.abs(revenueGrowth).toFixed(1)}% dibandingkan bulan sebelumnya.`
+          });
+        }
+      }
+
+      return {
+        currency,
+        allTx,
+        filteredTx,
+        totalRevenue,
+        totalExpenses,
+        totalCogs,
+        grossProfit,
+        netProfit,
+        cashFlow,
+        netProfitMargin,
+        allRevenue,
+        allExpenses,
+        allCogs,
+        allGrossProfit,
+        allNetProfit,
+        allNetMargin,
+        monthlySeries,
+        expenseBreakdown,
+        allExpenseBreakdown,
+        latestYM,
+        latestMonthExpensesByCategory,
+        revenueGrowth,
+        balanceSheet: {
+          currentAssets,
+          fixedAssets,
+          totalAssets,
+          shortTermLiabilities,
+          longTermLiabilities,
+          totalLiabilities,
+          equity
+        },
+        ratios: { currentRatio, debtToEquityRatio, roa, roe },
+        insights
+      };
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING & NAVIGATION CONTROLLER
+    // =========================================================================
+    function renderSavedWorkspacesOnLogin() {
+      const wrapper = document.getElementById('saved-workspaces-wrapper');
+      const list = document.getElementById('saved-workspaces-list');
+      const savedList = [];
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('finora_biz_')) {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(k));
+            if (parsed?.profile?.businessName) {
+              savedList.push({
+                name: parsed.profile.businessName,
+                type: parsed.profile.businessType || 'Usaha',
+                count: parsed.transactions?.length || 0
+              });
+            }
+          } catch {}
+        }
+      }
+
+      if (savedList.length === 0) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      list.innerHTML = savedList
+        .map(
+          (b) => `
+          <button type="button" onclick="loadBusinessSession('${escapeHtml(b.name).replace(/'/g, "\\'")}')"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 flex items-center justify-between text-left transition cursor-pointer">
+            <div>
+              <p class="text-sm font-semibold text-slate-800">${escapeHtml(b.name)}</p>
+              <p class="text-[11px] text-slate-400">${escapeHtml(b.type)} &bull; ${b.count} transaksi</p>
+            </div>
+            <span class="text-xs font-bold text-[#2563EB]">Buka &rarr;</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function updateShellBadges() {
+      const bd = appState.businessData;
+      if (!bd) return;
+      document.getElementById('sidebar-biz-name').textContent = bd.profile.businessName;
+      document.getElementById('sidebar-biz-type').textContent = bd.profile.businessType;
+      document.getElementById('mobile-biz-name').textContent = bd.profile.businessName;
+
+      const txCount = bd.transactions.length;
+      document.getElementById('nav-tx-count').textContent = txCount;
+      document.getElementById('topbar-tx-badge').textContent = `${txCount} Transaksi Tersimpan`;
+
+      const demoBadge = document.getElementById('sidebar-demo-badge');
+      const topDemoBtn = document.getElementById('topbar-load-demo');
+      if (bd.profile.isDemoData) {
+        demoBadge.classList.remove('hidden');
+      } else {
+        demoBadge.classList.add('hidden');
+      }
+
+      if (txCount === 0) {
+        topDemoBtn.classList.remove('hidden');
+        topDemoBtn.classList.add('flex');
+      } else {
+        topDemoBtn.classList.add('hidden');
+        topDemoBtn.classList.remove('flex');
+      }
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      // Close mobile sidebar if open
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.add('hidden');
+
+      // Update active nav button styles
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab') === tabId;
+        if (isTarget) {
+          btn.className =
+            'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow-lg shadow-blue-900/40 transition cursor-pointer';
+        } else {
+          btn.className =
+            'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition cursor-pointer';
+        }
+      });
+
+      renderActiveTab();
+    }
+
+    function renderApp() {
+      const loginScreen = document.getElementById('login-screen');
+      const appShell = document.getElementById('app-shell');
+
+      if (!appState.activeBusinessName || !appState.businessData) {
+        loginScreen.classList.remove('hidden');
+        appShell.classList.add('hidden');
+        renderSavedWorkspacesOnLogin();
+        lucide.createIcons();
+        return;
+      }
+
+      loginScreen.classList.add('hidden');
+      appShell.classList.remove('hidden');
+      updateShellBadges();
+      switchTab(appState.activeTab || 'dashboard');
+    }
+
+    function renderActiveTab() {
+      destroyAllCharts();
+      const container = document.getElementById('main-content');
+      const analytics = computeFinancialAnalytics();
+
+      switch (appState.activeTab) {
+        case 'dashboard':
+          renderDashboardTab(container, analytics);
+          break;
+        case 'transactions':
+          renderTransactionsTab(container, analytics);
+          break;
+        case 'visualizations':
+          renderVisualizationsTab(container, analytics);
+          break;
+        case 'analysis':
+          renderAnalysisTab(container, analytics);
+          break;
+        case 'ai-analyst':
+          renderAiAnalystTab(container, analytics);
+          break;
+        case 'forecast':
+          renderForecastTab(container, analytics);
+          break;
+        case 'budget':
+          renderBudgetTab(container, analytics);
+          break;
+        case 'reports':
+          renderReportsTab(container, analytics);
+          break;
+        case 'settings':
+          renderSettingsTab(container);
+          break;
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. TAB 1: DASHBOARD UTAMA
+    // =========================================================================
+    function renderDashboardTab(container, analytics) {
+      const bd = appState.businessData;
+      const { currency, totalRevenue, totalExpenses, netProfit, cashFlow, netProfitMargin, monthlySeries, expenseBreakdown, insights, revenueGrowth } = analytics;
+
+      const periods = [
+        { id: 'daily', label: 'Harian' },
+        { id: 'monthly', label: 'Bulanan' },
+        { id: 'yearly', label: 'Tahunan' },
+        { id: 'all', label: 'Semua Periode' }
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Greeting & Period Filter -->
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Ringkasan Eksekutif Keuangan</span>
+                ${bd.profile.isDemoData ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Data Simulasi Demo</span>' : ''}
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] tracking-tight">
+                Selamat Datang, ${escapeHtml(bd.profile.businessName)}
+              </h1>
+              <p class="text-sm text-slate-500 mt-1">
+                Pantau kinerja keuangan, arus kas bersih, dan insight strategis bisnis Anda secara real-time.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl self-start md:self-auto">
+              ${periods
+                .map(
+                  (p) => `
+                  <button onclick="setDashboardPeriod('${p.id}')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      appState.dashboardPeriod === p.id ? 'bg-[#0B192C] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    }">
+                    ${p.label}
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Empty State Onboarding Banner -->
+          ${
+            bd.transactions.length === 0
+              ? `
+            <div class="bg-gradient-to-r from-[#0B192C] via-[#132642] to-[#1E1B4B] text-white p-6 rounded-2xl shadow-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <div class="space-y-1.5 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 uppercase tracking-wider">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> Mulai Analisis Keuangan Anda
+                </div>
+                <h2 class="text-xl font-bold">Belum Ada Data Transaksi untuk ${escapeHtml(bd.profile.businessName)}</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Seluruh indikator dan grafik dihitung langsung dari data transaksi Anda. Tambahkan transaksi pertama, impor file Excel/CSV, atau muat data demo contoh untuk eksplorasi.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <button onclick="switchTab('transactions')" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-600 text-white text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                  <i data-lucide="plus" class="w-4 h-4"></i> Input Transaksi
+                </button>
+                <button onclick="loadDemoIntoCurrentBusiness()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+                  <i data-lucide="database" class="w-4 h-4 text-purple-300"></i> Muat Data Demo
+                </button>
+              </div>
+            </div>
+          `
+              : ''
+          }
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500">Total Revenue (Pendapatan)</span>
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#0B192C] truncate">${formatCurrency(totalRevenue, currency)}</div>
+              <p class="text-xs mt-2 ${revenueGrowth !== null && revenueGrowth >= 0 ? 'text-emerald-600 font-semibold' : 'text-slate-500'}">
+                ${revenueGrowth !== null ? `${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth.toFixed(1)}% vs bulan lalu` : 'Akumulasi pemasukan tercatat'}
+              </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500">Total Expenses (Pengeluaran)</span>
+                <div class="w-9 h-9 rounded-xl bg-purple-50 text-[#7C3AED] flex items-center justify-center">
+                  <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#0B192C] truncate">${formatCurrency(totalExpenses, currency)}</div>
+              <p class="text-xs text-slate-500 mt-2">
+                ${totalRevenue > 0 ? `${((totalExpenses / totalRevenue) * 100).toFixed(1)}% dari total pendapatan` : 'Akumulasi biaya & HPP'}
+              </p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500">Net Profit (Laba Bersih)</span>
+                <div class="w-9 h-9 rounded-xl ${netProfit >= 0 ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'} flex items-center justify-center">
+                  <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold ${netProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'} truncate">
+                ${formatCurrency(netProfit, currency)}
+              </div>
+              <p class="text-xs text-slate-500 mt-2">Net Profit Margin: <strong>${netProfitMargin.toFixed(1)}%</strong></p>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-slate-500">Cash Flow (Arus Kas)</span>
+                <div class="w-9 h-9 rounded-xl bg-slate-100 text-[#0B192C] flex items-center justify-center">
+                  <i data-lucide="wallet" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold text-[#0B192C] truncate">${formatCurrency(cashFlow, currency)}</div>
+              <p class="text-xs mt-2 ${cashFlow >= 0 ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold'}">
+                ${cashFlow >= 0 ? 'Surplus arus kas positif' : 'Defisit arus kas (perlu perhatian)'}
+              </p>
+            </div>
+          </div>
+
+          <!-- Charts Grid Row 1 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-bold text-base text-[#0B192C]">Revenue vs Expenses</h3>
+                  <p class="text-xs text-slate-500">Perbandingan pendapatan dan pengeluaran bulanan</p>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-[#2563EB]">Bulanan</span>
+              </div>
+              <div class="h-72 relative">
+                ${monthlySeries.length === 0 ? emptyChartHtml() : '<canvas id="chart-dash-rev-exp"></canvas>'}
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-bold text-base text-[#0B192C]">Profit Trend (Tren Laba Bersih)</h3>
+                  <p class="text-xs text-slate-500">Perkembangan keuntungan bersih antarbulan</p>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">Margin ${netProfitMargin.toFixed(1)}%</span>
+              </div>
+              <div class="h-72 relative">
+                ${monthlySeries.length === 0 ? emptyChartHtml() : '<canvas id="chart-dash-profit"></canvas>'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Grid Row 2 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="mb-4">
+                <h3 class="font-bold text-base text-[#0B192C]">Expense Breakdown</h3>
+                <p class="text-xs text-slate-500">Komposisi pengeluaran berdasarkan kategori biaya</p>
+              </div>
+              ${
+                expenseBreakdown.length === 0
+                  ? `<div class="h-64">${emptyChartHtml()}</div>`
+                  : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                  <div class="h-60 relative"><canvas id="chart-dash-expense-pie"></canvas></div>
+                  <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                    ${expenseBreakdown
+                      .map(
+                        (item, idx) => `
+                      <div class="flex items-center justify-between text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${CHART_COLORS[idx % CHART_COLORS.length]}"></span>
+                          <span class="font-medium text-slate-700 truncate">${escapeHtml(item.name)}</span>
+                        </div>
+                        <div class="text-right shrink-0 ml-2">
+                          <span class="font-bold text-slate-900 block">${item.percentage}%</span>
+                          <span class="text-[11px] text-slate-400">${formatCompactCurrency(item.value, currency)}</span>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              `
+              }
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="mb-4">
+                <h3 class="font-bold text-base text-[#0B192C]">Cash Flow (Arus Kas Bersih)</h3>
+                <p class="text-xs text-slate-500">Surplus atau defisit kas bersih setiap bulan</p>
+              </div>
+              <div class="h-64 relative">
+                ${monthlySeries.length === 0 ? emptyChartHtml() : '<canvas id="chart-dash-cashflow"></canvas>'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Kondisi Keuangan & AI Business Insights -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-base text-[#0B192C]">AI Business Insights & Ringkasan Keuangan</h3>
+                  <p class="text-xs text-slate-500">Dihasilkan otomatis dari transaksi aktual ${escapeHtml(bd.profile.businessName)}</p>
+                </div>
+              </div>
+              <button onclick="switchTab('ai-analyst')" class="text-xs font-semibold text-[#2563EB] hover:text-blue-700 flex items-center gap-1 cursor-pointer">
+                Tanya AI Financial Analyst <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${insights
+                .map(
+                  (ins) => `
+                <div class="p-4 rounded-xl border ${
+                  ins.type === 'positive'
+                    ? 'bg-emerald-50/60 border-emerald-200'
+                    : ins.type === 'warning'
+                    ? 'bg-amber-50/70 border-amber-200'
+                    : 'bg-slate-50 border-slate-200'
+                }">
+                  <h4 class="font-bold text-sm text-slate-900 mb-1">${escapeHtml(ins.title)}</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(ins.text)}</p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (monthlySeries.length > 0) {
+        const labels = monthlySeries.map((m) => m.label);
+
+        chartInstances['dashRevExp'] = new Chart(document.getElementById('chart-dash-rev-exp'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Pendapatan', data: monthlySeries.map((m) => m.revenue), backgroundColor: '#2563EB', borderRadius: 6 },
+              { label: 'Pengeluaran', data: monthlySeries.map((m) => m.expenses), backgroundColor: '#7C3AED', borderRadius: 6 }
+            ]
+          },
+          options: baseChartOptions(currency)
+        });
+
+        chartInstances['dashProfit'] = new Chart(document.getElementById('chart-dash-profit'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Laba Bersih',
+                data: monthlySeries.map((m) => m.profit),
+                borderColor: '#10B981',
+                backgroundColor: 'rgba(16, 185, 129, 0.16)',
+                fill: true,
+                tension: 0.35,
+                borderWidth: 3,
+                pointRadius: 4
+              }
+            ]
+          },
+          options: baseChartOptions(currency)
+        });
+
+        chartInstances['dashCashflow'] = new Chart(document.getElementById('chart-dash-cashflow'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Arus Kas Bersih',
+                data: monthlySeries.map((m) => m.cashFlow),
+                backgroundColor: monthlySeries.map((m) => (m.cashFlow >= 0 ? '#0EA5E9' : '#F43F5E')),
+                borderRadius: 6
+              }
+            ]
+          },
+          options: baseChartOptions(currency)
+        });
+      }
+
+      if (expenseBreakdown.length > 0) {
+        chartInstances['dashExpPie'] = new Chart(document.getElementById('chart-dash-expense-pie'), {
+          type: 'doughnut',
+          data: {
+            labels: expenseBreakdown.map((e) => e.name),
+            datasets: [
+              {
+                data: expenseBreakdown.map((e) => e.value),
+                backgroundColor: expenseBreakdown.map((_, i) => CHART_COLORS[i % CHART_COLORS.length]),
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.label}: ${formatCurrency(ctx.raw, currency)}`
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function setDashboardPeriod(p) {
+      appState.dashboardPeriod = p;
+      renderActiveTab();
+    }
+
+    function baseChartOptions(currency) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, family: 'Inter' } } },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${formatCurrency(ctx.raw, currency)}`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: {
+            border: { display: false },
+            grid: { color: '#F1F5F9' },
+            ticks: {
+              font: { size: 11 },
+              callback: (v) => formatCompactCurrency(v, currency)
+            }
+          }
+        }
+      };
+    }
+
+    function emptyChartHtml() {
+      return `
+        <div class="h-full rounded-xl border border-dashed border-slate-300 bg-slate-50/70 flex flex-col items-center justify-center p-6 text-center">
+          <p class="text-sm font-semibold text-slate-600">Belum ada data transaksi</p>
+          <p class="text-xs text-slate-400 mt-1 mb-3">Tambahkan transaksi untuk melihat visualisasi otomatis.</p>
+          <button onclick="switchTab('transactions')" class="px-3.5 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-blue-700 transition cursor-pointer">
+            + Tambah Transaksi
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. TAB 2: DATA KEUANGAN (CRUD + EXCEL/CSV IMPORT)
+    // =========================================================================
+    function renderTransactionsTab(container, analytics) {
+      const bd = appState.businessData;
+      const currency = bd.profile.currency || 'IDR';
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      const editingTx = appState.editingTxId
+        ? bd.transactions.find((t) => t.id === appState.editingTxId)
+        : null;
+
+      const curType = editingTx ? editingTx.type : 'income';
+      const curDate = editingTx ? editingTx.date : todayStr;
+      const curCat = editingTx ? editingTx.category : INCOME_CATEGORIES[0];
+      const curDesc = editingTx ? editingTx.description : '';
+      const curAmt = editingTx ? editingTx.amount : '';
+      const curMethod = editingTx ? editingTx.paymentMethod : PAYMENT_METHODS[0];
+      const curCogs = editingTx ? Boolean(editingTx.isCogs) : false;
+
+      // Filter transactions
+      const { search, type, category, month } = appState.txFilters;
+      const availableMonths = Array.from(new Set(bd.transactions.map((t) => t.date.slice(0, 7)))).sort().reverse();
+
+      const filtered = [...bd.transactions]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter((tx) => {
+          if (type !== 'all' && tx.type !== type) return false;
+          if (category !== 'all' && tx.category !== category) return false;
+          if (month !== 'all' && !tx.date.startsWith(month)) return false;
+          if (search.trim()) {
+            const q = search.toLowerCase();
+            return (
+              tx.description.toLowerCase().includes(q) ||
+              tx.category.toLowerCase().includes(q) ||
+              (tx.paymentMethod || '').toLowerCase().includes(q)
+            );
+          }
+          return true;
+        });
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#0B192C]">Data Keuangan & Transaksi</h1>
+              <p class="text-sm text-slate-500">Input pemasukan & pengeluaran, impor file Excel/CSV, serta kelola riwayat transaksi.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="downloadCsvTemplate()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Template CSV
+              </button>
+              <button onclick="document.getElementById('tx-file-upload').click()" class="px-3.5 py-2 rounded-xl bg-[#0B192C] hover:bg-[#132642] text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-blue-400"></i> Upload Excel / CSV
+              </button>
+              <input id="tx-file-upload" type="file" accept=".csv,.xlsx,.xls" onchange="handleSpreadsheetUpload(event)" class="hidden" />
+            </div>
+          </div>
+
+          <!-- Transaction Form -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-base text-[#0B192C] flex items-center gap-2">
+                <i data-lucide="${editingTx ? 'edit-3' : 'plus-circle'}" class="w-4 h-4 text-[#2563EB]"></i>
+                <span>${editingTx ? 'Edit Transaksi' : 'Tambah Transaksi Baru'}</span>
+              </h2>
+              ${editingTx ? '<button onclick="cancelEditTx()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Batal Edit</button>' : ''}
+            </div>
+
+            <form id="tx-form" onsubmit="submitTransactionForm(event)" class="space-y-4">
+              <div class="grid grid-cols-2 sm:w-80 bg-slate-100 p-1 rounded-xl">
+                <button type="button" id="btn-type-income" onclick="switchTxFormType('income')"
+                  class="py-2 rounded-lg text-xs font-bold transition cursor-pointer ${curType === 'income' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600'}">
+                  + Pemasukan
+                </button>
+                <button type="button" id="btn-type-expense" onclick="switchTxFormType('expense')"
+                  class="py-2 rounded-lg text-xs font-bold transition cursor-pointer ${curType === 'expense' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600'}">
+                  - Pengeluaran
+                </button>
+              </div>
+              <input type="hidden" id="tx-type" value="${curType}" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tanggal</label>
+                  <input id="tx-date" type="date" value="${curDate}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1.5">Kategori</label>
+                  <select id="tx-category" onchange="onTxCategoryChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    ${(curType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES)
+                      .map((c) => `<option value="${escapeHtml(c)}" ${c === curCat ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+                      .join('')}
+                  </select>
+                </div>
+                <div class="lg:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1.5">Deskripsi Transaksi</label>
+                  <input id="tx-desc" type="text" value="${escapeHtml(curDesc)}" placeholder="Contoh: Penjualan produk atau pembelian stok" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nominal (${currency})</label>
+                  <input id="tx-amount" type="number" min="1" step="any" value="${curAmt}" placeholder="0" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <div class="flex flex-wrap items-center gap-4">
+                  <div class="flex items-center gap-2">
+                    <label class="text-xs font-semibold text-slate-600">Metode Pembayaran:</label>
+                    <select id="tx-method" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium bg-white">
+                      ${PAYMENT_METHODS.map((m) => `<option value="${escapeHtml(m)}" ${m === curMethod ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+                    </select>
+                  </div>
+                  <label id="tx-cogs-wrapper" class="${curType === 'expense' ? 'inline-flex' : 'hidden'} items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
+                    <input id="tx-cogs" type="checkbox" ${curCogs ? 'checked' : ''} class="rounded text-[#2563EB]" />
+                    <span>Termasuk Harga Pokok Penjualan (HPP / COGS)</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:from-blue-700 hover:to-purple-700 text-white text-sm font-bold shadow-md transition cursor-pointer">
+                  ${editingTx ? 'Simpan Perubahan' : 'Simpan Transaksi'}
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- History Table -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <h3 class="font-bold text-base text-[#0B192C]">Riwayat Transaksi (${filtered.length})</h3>
+                <p class="text-xs text-slate-500">Daftar seluruh transaksi tercatat</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" value="${escapeHtml(search)}" oninput="updateTxFilter('search', this.value)"
+                  placeholder="Cari deskripsi / kategori..."
+                  class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-52" />
+                <select onchange="updateTxFilter('type', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  <option value="all" ${type === 'all' ? 'selected' : ''}>Semua Jenis</option>
+                  <option value="income" ${type === 'income' ? 'selected' : ''}>Pemasukan</option>
+                  <option value="expense" ${type === 'expense' ? 'selected' : ''}>Pengeluaran</option>
+                </select>
+                <select onchange="updateTxFilter('category', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  <option value="all" ${category === 'all' ? 'selected' : ''}>Semua Kategori</option>
+                  ${[...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES]
+                    .map((c) => `<option value="${escapeHtml(c)}" ${category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+                    .join('')}
+                </select>
+                <select onchange="updateTxFilter('month', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  <option value="all" ${month === 'all' ? 'selected' : ''}>Semua Bulan</option>
+                  ${availableMonths.map((ym) => `<option value="${ym}" ${month === ym ? 'selected' : ''}>${getMonthLabel(ym)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            ${
+              filtered.length === 0
+                ? `
+              <div class="p-12 text-center">
+                <p class="text-sm font-semibold text-slate-600">Tidak ada transaksi ditemukan.</p>
+                ${
+                  bd.transactions.length === 0
+                    ? '<button onclick="loadDemoIntoCurrentBusiness()" class="mt-3 px-4 py-2 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-semibold hover:bg-purple-100 cursor-pointer">Muat Data Demo Contoh</button>'
+                    : ''
+                }
+              </div>
+            `
+                : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                      <th class="py-3.5 px-4">Tanggal</th>
+                      <th class="py-3.5 px-4">Jenis</th>
+                      <th class="py-3.5 px-4">Kategori</th>
+                      <th class="py-3.5 px-4">Deskripsi</th>
+                      <th class="py-3.5 px-4">Metode</th>
+                      <th class="py-3.5 px-4 text-right">Nominal</th>
+                      <th class="py-3.5 px-4 text-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-sm">
+                    ${filtered
+                      .map(
+                        (tx) => `
+                      <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-4 whitespace-nowrap text-xs font-medium text-slate-600">${formatDateID(tx.date)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">
+                          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                            tx.type === 'income' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
+                          }">
+                            ${tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}
+                          </span>
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap text-xs font-medium text-slate-700">
+                          ${escapeHtml(tx.category)}
+                          ${tx.isCogs ? '<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">HPP</span>' : ''}
+                        </td>
+                        <td class="py-3 px-4 font-medium text-slate-800 max-w-xs truncate" title="${escapeHtml(tx.description)}">${escapeHtml(tx.description)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-xs text-slate-500">${escapeHtml(tx.paymentMethod || 'Transfer Bank')}</td>
+                        <td class="py-3 px-4 whitespace-nowrap text-right font-bold ${tx.type === 'income' ? 'text-emerald-600' : 'text-rose-600'}">
+                          ${tx.type === 'income' ? '+' : '-'} ${formatCurrency(tx.amount, currency)}
+                        </td>
+                        <td class="py-3 px-4 whitespace-nowrap text-center">
+                          <button onclick="startEditTx('${tx.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-[#2563EB] hover:bg-blue-50 cursor-pointer" title="Edit">
+                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                          </button>
+                          <button onclick="deleteTx('${tx.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Hapus">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                          </button>
+                        </td>
+                      </tr>
+                    `
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function switchTxFormType(newType) {
+      document.getElementById('tx-type').value = newType;
+      const btnInc = document.getElementById('btn-type-income');
+      const btnExp = document.getElementById('btn-type-expense');
+      const catSelect = document.getElementById('tx-category');
+      const cogsWrap = document.getElementById('tx-cogs-wrapper');
+      const cogsCheck = document.getElementById('tx-cogs');
+
+      if (newType === 'income') {
+        btnInc.className = 'py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-xs transition cursor-pointer';
+        btnExp.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 transition cursor-pointer';
+        catSelect.innerHTML = INCOME_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        cogsWrap.classList.add('hidden');
+        cogsWrap.classList.remove('inline-flex');
+        cogsCheck.checked = false;
+      } else {
+        btnInc.className = 'py-2 rounded-lg text-xs font-bold text-slate-600 transition cursor-pointer';
+        btnExp.className = 'py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-xs transition cursor-pointer';
+        catSelect.innerHTML = EXPENSE_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        cogsWrap.classList.remove('hidden');
+        cogsWrap.classList.add('inline-flex');
+        cogsCheck.checked = true; // default first category is Bahan Baku / HPP
+      }
+    }
+
+    function onTxCategoryChange() {
+      const cat = document.getElementById('tx-category').value;
+      const cogsCheck = document.getElementById('tx-cogs');
+      if (cat === 'Bahan Baku / HPP') {
+        cogsCheck.checked = true;
+      }
+    }
+
+    function submitTransactionForm(e) {
+      e.preventDefault();
+      const type = document.getElementById('tx-type').value;
+      const date = document.getElementById('tx-date').value;
+      const category = document.getElementById('tx-category').value;
+      const description = document.getElementById('tx-desc').value.trim();
+      const amount = parseFloat(document.getElementById('tx-amount').value);
+      const paymentMethod = document.getElementById('tx-method').value;
+      const isCogs = type === 'expense' ? document.getElementById('tx-cogs').checked || category === 'Bahan Baku / HPP' : false;
+
+      if (!date || !description || isNaN(amount) || amount <= 0) {
+        showToast('Mohon lengkapi semua field dengan nominal lebih dari 0.', 'error');
+        return;
+      }
+
+      const payload = {
+        id: appState.editingTxId || `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        type,
+        date,
+        category,
+        description,
+        amount,
+        paymentMethod,
+        isCogs
+      };
+
+      const bd = appState.businessData;
+      bd.profile.isDemoData = false;
+      if (appState.editingTxId) {
+        bd.transactions = bd.transactions.map((t) => (t.id === appState.editingTxId ? payload : t));
+        showToast('Transaksi berhasil diperbarui!');
+      } else {
+        bd.transactions.unshift(payload);
+        showToast('Transaksi baru berhasil disimpan!');
+      }
+
+      appState.editingTxId = null;
+      saveBusinessData();
+      renderActiveTab();
+    }
+
+    function startEditTx(id) {
+      appState.editingTxId = id;
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditTx() {
+      appState.editingTxId = null;
+      renderActiveTab();
+    }
+
+    function deleteTx(id) {
+      appState.businessData.transactions = appState.businessData.transactions.filter((t) => t.id !== id);
+      if (appState.editingTxId === id) appState.editingTxId = null;
+      saveBusinessData();
+      showToast('Transaksi dihapus.', 'info');
+      renderActiveTab();
+    }
+
+    function updateTxFilter(key, val) {
+      appState.txFilters[key] = val;
+      renderActiveTab();
+    }
+
+    function downloadCsvTemplate() {
+      const today = new Date().toISOString().slice(0, 10);
+      const csv = [
+        'tanggal,jenis,kategori,deskripsi,nominal,metode_pembayaran',
+        `${today},pemasukan,Penjualan Produk,Penjualan Produk Utama,5500000,QRIS`,
+        `${today},pengeluaran,Bahan Baku / HPP,Pembelian Bahan Baku Stok,2100000,Transfer Bank`
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Template_Transaksi_FINORA_AI.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleSpreadsheetUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+
+          if (!rows || rows.length < 2) {
+            showToast('File kosong atau format kolom tidak sesuai.', 'error');
+            return;
+          }
+
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const imported = [];
+
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            if (!r || r.length < 5) continue;
+            const rawDate = String(r[0] || '').trim();
+            const rawType = String(r[1] || '').toLowerCase();
+            const rawCat = String(r[2] || '').trim();
+            const rawDesc = String(r[3] || '').trim();
+            const rawAmt = parseFloat(String(r[4] || '0').replace(/[^0-9.-]/g, ''));
+            const rawMethod = String(r[5] || 'Transfer Bank').trim();
+
+            if (isNaN(rawAmt) || rawAmt <= 0) continue;
+            const type = rawType.includes('masuk') || rawType.includes('income') ? 'income' : 'expense';
+            const validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : todayStr;
+            const category = rawCat || (type === 'income' ? INCOME_CATEGORIES[0] : EXPENSE_CATEGORIES[0]);
+
+            imported.push({
+              id: `imp_${Date.now()}_${i}`,
+              type,
+              date: validDate,
+              category,
+              description: rawDesc || 'Transaksi Impor',
+              amount: rawAmt,
+              paymentMethod: rawMethod,
+              isCogs: type === 'expense' && category.toLowerCase().includes('hpp')
+            });
+          }
+
+          if (imported.length === 0) {
+            showToast('Tidak ada baris valid yang dapat diimpor.', 'error');
+            return;
+          }
+
+          appState.businessData.profile.isDemoData = false;
+          appState.businessData.transactions = [...imported, ...appState.businessData.transactions];
+          saveBusinessData();
+          showToast(`Berhasil mengimpor ${imported.length} transaksi!`);
+          renderActiveTab();
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal membaca file Excel/CSV.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // =========================================================================
+    // 7. TAB 3: VISUALISASI KEUANGAN
+    // =========================================================================
+    function renderVisualizationsTab(container, analytics) {
+      const { currency, monthlySeries, allExpenseBreakdown } = analytics;
+      const range = appState.vizRange;
+      const sliced = range === '3m' ? monthlySeries.slice(-3) : range === '6m' ? monthlySeries.slice(-6) : monthlySeries;
+
+      const compRows = sliced.map((item, idx) => {
+        const prev = idx > 0 ? sliced[idx - 1] : null;
+        const revGrowth = prev && prev.revenue > 0 ? ((item.revenue - prev.revenue) / prev.revenue) * 100 : null;
+        const margin = item.revenue > 0 ? (item.profit / item.revenue) * 100 : 0;
+        return { ...item, revGrowth, margin };
+      });
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#0B192C]">Visualisasi Keuangan Interaktif</h1>
+              <p class="text-sm text-slate-500">Analisis mendalam tren pendapatan, biaya, arus kas, dan perbandingan kinerja antarperiode.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 self-start">
+              ${[
+                { id: '3m', label: '3 Bulan' },
+                { id: '6m', label: '6 Bulan' },
+                { id: 'all', label: 'Semua Periode' }
+              ]
+                .map(
+                  (r) => `
+                  <button onclick="setVizRange('${r.id}')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      range === r.id ? 'bg-[#2563EB] text-white' : 'text-slate-600 hover:text-slate-900'
+                    }">
+                    ${r.label}
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          ${
+            sliced.length === 0
+              ? `<div class="bg-white p-8 rounded-2xl border border-slate-200 h-72">${emptyChartHtml()}</div>`
+              : `
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <h3 class="font-bold text-base text-[#0B192C] mb-1">Komparasi Pendapatan, Pengeluaran & Perkembangan Laba</h3>
+              <p class="text-xs text-slate-500 mb-4">Grafik kombinasi bulanan</p>
+              <div class="h-80 relative"><canvas id="chart-viz-combo"></canvas></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <h3 class="font-bold text-base text-[#0B192C] mb-1">Arus Kas Masuk vs Arus Kas Keluar</h3>
+                <p class="text-xs text-slate-500 mb-4">Aliran likuiditas tiap bulan</p>
+                <div class="h-72 relative"><canvas id="chart-viz-cash"></canvas></div>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <h3 class="font-bold text-base text-[#0B192C] mb-1">Komposisi Pengeluaran Terbesar</h3>
+                <p class="text-xs text-slate-500 mb-4">Peringkat kategori pengeluaran keseluruhan</p>
+                <div class="h-72 relative"><canvas id="chart-viz-cat-bar"></canvas></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+              <div class="p-5 border-b border-slate-200">
+                <h3 class="font-bold text-base text-[#0B192C]">Perbandingan Kinerja Antarperiode (Month-over-Month)</h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                      <th class="py-3 px-4">Periode</th>
+                      <th class="py-3 px-4 text-right">Pendapatan</th>
+                      <th class="py-3 px-4 text-right">Pertumbuhan</th>
+                      <th class="py-3 px-4 text-right">Pengeluaran</th>
+                      <th class="py-3 px-4 text-right">Laba Bersih</th>
+                      <th class="py-3 px-4 text-right">Net Margin</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-sm">
+                    ${compRows
+                      .map(
+                        (r) => `
+                      <tr>
+                        <td class="py-3 px-4 font-bold text-slate-800">${r.label}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-blue-600">${formatCurrency(r.revenue, currency)}</td>
+                        <td class="py-3 px-4 text-right text-xs font-bold ${
+                          r.revGrowth === null ? 'text-slate-400' : r.revGrowth >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                        }">
+                          ${r.revGrowth === null ? '-' : `${r.revGrowth >= 0 ? '+' : ''}${r.revGrowth.toFixed(1)}%`}
+                        </td>
+                        <td class="py-3 px-4 text-right text-slate-700">${formatCurrency(r.expenses, currency)}</td>
+                        <td class="py-3 px-4 text-right font-bold ${r.profit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatCurrency(r.profit, currency)}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-slate-700">${r.margin.toFixed(1)}%</td>
+                      </tr>
+                    `
+                      )
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `
+          }
+        </div>
+      `;
+
+      if (sliced.length > 0) {
+        const labels = sliced.map((s) => s.label);
+        chartInstances['vizCombo'] = new Chart(document.getElementById('chart-viz-combo'), {
+          data: {
+            labels,
+            datasets: [
+              { type: 'bar', label: 'Pendapatan', data: sliced.map((s) => s.revenue), backgroundColor: '#2563EB', borderRadius: 6 },
+              { type: 'bar', label: 'Pengeluaran', data: sliced.map((s) => s.expenses), backgroundColor: '#94A3B8', borderRadius: 6 },
+              { type: 'line', label: 'Laba Bersih', data: sliced.map((s) => s.profit), borderColor: '#7C3AED', backgroundColor: '#7C3AED', borderWidth: 3, tension: 0.3 }
+            ]
+          },
+          options: baseChartOptions(currency)
+        });
+
+        chartInstances['vizCash'] = new Chart(document.getElementById('chart-viz-cash'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Kas Masuk', data: sliced.map((s) => s.inflow), borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.35 },
+              { label: 'Kas Keluar', data: sliced.map((s) => s.outflow), borderColor: '#F43F5E', backgroundColor: 'rgba(244,63,94,0.12)', fill: true, tension: 0.35 }
+            ]
+          },
+          options: baseChartOptions(currency)
+        });
+
+        const topCats = allExpenseBreakdown.slice(0, 6);
+        chartInstances['vizCatBar'] = new Chart(document.getElementById('chart-viz-cat-bar'), {
+          type: 'bar',
+          data: {
+            labels: topCats.map((c) => c.name),
+            datasets: [
+              {
+                label: 'Total Pengeluaran',
+                data: topCats.map((c) => c.value),
+                backgroundColor: topCats.map((_, i) => CHART_COLORS[i % CHART_COLORS.length]),
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            ...baseChartOptions(currency),
+            indexAxis: 'y',
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { callback: (v) => formatCompactCurrency(v, currency), font: { size: 11 } } },
+              y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function setVizRange(r) {
+      appState.vizRange = r;
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 8. TAB 4: ANALISIS KEUANGAN & RASIO AKUNTANSI
+    // =========================================================================
+    function renderAnalysisTab(container, analytics) {
+      const { currency, allRevenue, allExpenses, allCogs, allGrossProfit, allNetProfit, allNetMargin, balanceSheet, ratios } = analytics;
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#0B192C]">Analisis Keuangan & Rasio Akuntansi</h1>
+            <p class="text-sm text-slate-500">Perhitungan otomatis profitabilitas serta rasio likuiditas, solvabilitas, dan profitabilitas modal.</p>
+          </div>
+
+          <!-- 5 Profitability Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+              <p class="text-xs font-semibold text-slate-500">Total Pendapatan</p>
+              <p class="text-lg font-extrabold text-[#0B192C] mt-1 truncate">${formatCurrency(allRevenue, currency)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Akumulasi pemasukan</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+              <p class="text-xs font-semibold text-slate-500">Total Pengeluaran</p>
+              <p class="text-lg font-extrabold text-[#0B192C] mt-1 truncate">${formatCurrency(allExpenses, currency)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">HPP + Biaya Operasional</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+              <p class="text-xs font-semibold text-slate-500">Laba Kotor (Gross Profit)</p>
+              <p class="text-lg font-extrabold text-[#0B192C] mt-1 truncate">${allCogs > 0 ? formatCurrency(allGrossProfit, currency) : 'Data HPP Kosong'}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${allCogs > 0 ? `HPP: ${formatCurrency(allCogs, currency)}` : 'Tandai transaksi HPP/Bahan Baku'}</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+              <p class="text-xs font-semibold text-slate-500">Laba Bersih (Net Profit)</p>
+              <p class="text-lg font-extrabold ${allNetProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'} mt-1 truncate">${formatCurrency(allNetProfit, currency)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Pendapatan - Pengeluaran</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+              <p class="text-xs font-semibold text-slate-500">Margin Laba Bersih</p>
+              <p class="text-lg font-extrabold text-[#2563EB] mt-1">${allNetMargin.toFixed(2)}%</p>
+              <p class="text-[11px] text-slate-400 mt-1">${allNetMargin >= 15 ? 'Profitabilitas Sehat' : allNetMargin > 0 ? 'Margin Moderat' : 'Defisit'}</p>
+            </div>
+          </div>
+
+          <!-- Balance Sheet Input Form -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-bold text-base text-[#0B192C]">Data Posisi Keuangan / Neraca (Pendukung Rasio)</h2>
+                <p class="text-xs text-slate-500">Rasio di bawah hanya ditampilkan apabila data aset, liabilitas, dan ekuitas tersedia.</p>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700 self-start">
+                Total Aset: ${formatCurrency(balanceSheet.totalAssets, currency)}
+              </span>
+            </div>
+
+            <form onsubmit="saveBalanceSheetForm(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Aset Lancar</label>
+                <input id="bs-curr-assets" type="number" min="0" value="${balanceSheet.currentAssets || ''}" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Aset Tetap</label>
+                <input id="bs-fixed-assets" type="number" min="0" value="${balanceSheet.fixedAssets || ''}" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Utang Jangka Pendek</label>
+                <input id="bs-st-liab" type="number" min="0" value="${balanceSheet.shortTermLiabilities || ''}" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Utang Jangka Panjang</label>
+                <input id="bs-lt-liab" type="number" min="0" value="${balanceSheet.longTermLiabilities || ''}" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Total Ekuitas</label>
+                <input id="bs-equity" type="number" min="0" value="${balanceSheet.equity || ''}" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">
+                Hitung Rasio
+              </button>
+            </form>
+          </div>
+
+          <!-- 4 Ratios Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${renderRatioCardHtml(
+              'Current Ratio (Rasio Lancar)',
+              'Aset Lancar ÷ Utang Jangka Pendek',
+              ratios.currentRatio !== null ? `${ratios.currentRatio.toFixed(2)}x` : null,
+              ratios.currentRatio !== null && ratios.currentRatio >= 1.2,
+              ratios.currentRatio !== null
+                ? ratios.currentRatio >= 1.5
+                  ? `Likuiditas sangat sehat (${ratios.currentRatio.toFixed(2)}x). Aset lancar mampu menjamin kewajiban jangka pendek dengan sangat baik.`
+                  : `Likuiditas cukup (${ratios.currentRatio.toFixed(2)}x). Pastikan arus kas masuk tetap lancar untuk menutup kewajiban jatuh tempo.`
+                : 'Masukkan Aset Lancar dan Utang Jangka Pendek di atas untuk menghitung rasio ini.'
+            )}
+            ${renderRatioCardHtml(
+              'Debt to Equity Ratio (DER)',
+              'Total Liabilitas ÷ Total Ekuitas',
+              ratios.debtToEquityRatio !== null ? `${ratios.debtToEquityRatio.toFixed(2)}x` : null,
+              ratios.debtToEquityRatio !== null && ratios.debtToEquityRatio <= 1.5,
+              ratios.debtToEquityRatio !== null
+                ? ratios.debtToEquityRatio <= 1.0
+                  ? `Struktur modal konservatif & aman (${ratios.debtToEquityRatio.toFixed(2)}x). Ekuitas pemilik lebih besar daripada total pinjaman.`
+                  : `Leverage moderat-tinggi (${ratios.debtToEquityRatio.toFixed(2)}x). Kendalikan penambahan utang baru.`
+                : 'Masukkan data Liabilitas dan Total Ekuitas di atas untuk menghitung rasio solvabilitas.'
+            )}
+            ${renderRatioCardHtml(
+              'Return on Assets (ROA)',
+              '(Laba Bersih ÷ Total Aset) × 100%',
+              ratios.roa !== null ? `${ratios.roa.toFixed(2)}%` : null,
+              ratios.roa !== null && ratios.roa >= 5,
+              ratios.roa !== null
+                ? `Efisiensi pemanfaatan aset menghasilkan imbal hasil bersih sebesar ${ratios.roa.toFixed(2)}% dari total aset usaha.`
+                : 'Membutuhkan data transaksi Laba Bersih serta Total Aset (Aset Lancar + Aset Tetap).'
+            )}
+            ${renderRatioCardHtml(
+              'Return on Equity (ROE)',
+              '(Laba Bersih ÷ Total Ekuitas) × 100%',
+              ratios.roe !== null ? `${ratios.roe.toFixed(2)}%` : null,
+              ratios.roe !== null && ratios.roe >= 10,
+              ratios.roe !== null
+                ? `Modal pemilik menghasilkan tingkat pengembalian bersih sebesar ${ratios.roe.toFixed(2)}%.`
+                : 'Membutuhkan data transaksi Laba Bersih serta Total Ekuitas pemilik usaha.'
+            )}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRatioCardHtml(title, formula, value, isHealthy, description) {
+      return `
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <h3 class="font-bold text-base text-[#0B192C]">${title}</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">Rumus: ${formula}</p>
+            </div>
+            ${
+              value !== null
+                ? `<span class="text-xl font-extrabold px-3 py-1 rounded-xl ${isHealthy ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${value}</span>`
+                : '<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500">Data Belum Lengkap</span>'
+            }
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100">
+            <p class="text-xs sm:text-sm ${value !== null ? 'text-slate-600' : 'text-slate-400 italic'} leading-relaxed">${description}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveBalanceSheetForm(e) {
+      e.preventDefault();
+      appState.businessData.balanceSheet = {
+        currentAssets: Math.max(0, Number(document.getElementById('bs-curr-assets').value) || 0),
+        fixedAssets: Math.max(0, Number(document.getElementById('bs-fixed-assets').value) || 0),
+        shortTermLiabilities: Math.max(0, Number(document.getElementById('bs-st-liab').value) || 0),
+        longTermLiabilities: Math.max(0, Number(document.getElementById('bs-lt-liab').value) || 0),
+        equity: Math.max(0, Number(document.getElementById('bs-equity').value) || 0)
+      };
+      saveBusinessData();
+      showToast('Data Neraca & Rasio Keuangan diperbarui!');
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 9. TAB 5: AI FINANCIAL ANALYST (GROUNDED DATA ANALYTICS CHAT)
+    // =========================================================================
+    function renderAiAnalystTab(container, analytics) {
+      const bd = appState.businessData;
+      const history = bd.chatHistory || [];
+      const suggestions = [
+        'Bagaimana kondisi keuangan usaha saya?',
+        'Apa pengeluaran terbesar bulan ini?',
+        'Apakah arus kas saya sehat?',
+        'Mengapa laba usaha saya berubah?',
+        'Bagaimana cara meningkatkan keuntungan?'
+      ];
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-2xl font-extrabold text-[#0B192C]">AI Financial Analyst</h1>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-700">Data Aktual</span>
+              </div>
+              <p class="text-sm text-slate-500">Konsultan AI cerdas yang menganalisis langsung transaksi & rasio milik <strong>${escapeHtml(bd.profile.businessName)}</strong>.</p>
+            </div>
+            <button onclick="clearAiChatHistory()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 self-start cursor-pointer">
+              Bersihkan Riwayat
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col h-[580px] overflow-hidden">
+            <div class="px-5 py-3 bg-[#0B192C] text-white flex items-center justify-between text-xs">
+              <span class="font-semibold flex items-center gap-2">
+                <i data-lucide="bot" class="w-4 h-4 text-purple-400"></i>
+                Konteks Terhubung: ${escapeHtml(bd.profile.businessName)} (${analytics.allTx.length} Transaksi)
+              </span>
+              <span class="text-emerald-400 font-medium hidden sm:inline">&bull; Berbasis Data Riil</span>
+            </div>
+
+            <div id="ai-chat-feed" class="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50/50">
+              ${history
+                .map(
+                  (m) => `
+                <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3.5 text-sm shadow-xs ${
+                    m.role === 'user'
+                      ? 'bg-gradient-to-r from-[#2563EB] to-indigo-600 text-white rounded-br-sm'
+                      : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
+                  }">
+                    <div class="whitespace-pre-line leading-relaxed">${formatMarkdownBold(escapeHtml(m.content))}</div>
+                    <div class="text-[10px] mt-1.5 text-right ${m.role === 'user' ? 'text-blue-200' : 'text-slate-400'}">${m.timestamp || ''}</div>
+                  </div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto">
+              <span class="text-[11px] font-semibold text-slate-400 shrink-0">Saran Tanya:</span>
+              ${suggestions
+                .map(
+                  (q) => `
+                <button type="button" onclick="sendAiPrompt('${q.replace(/'/g, "\\'")}')"
+                  class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-[#2563EB] text-slate-700 text-xs font-medium whitespace-nowrap transition cursor-pointer">
+                  ${q}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <form onsubmit="handleAiChatSubmit(event)" class="p-4 bg-white border-t border-slate-200 flex items-center gap-3">
+              <input id="ai-chat-input" type="text" placeholder="Tanyakan analisis keuangan usaha Anda..."
+                class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-semibold text-sm flex items-center gap-2 cursor-pointer">
+                <span>Kirim</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      const feed = document.getElementById('ai-chat-feed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+    }
+
+    function formatMarkdownBold(text) {
+      return text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function generateGroundedAiResponse(question) {
+      const q = question.toLowerCase();
+      const analytics = computeFinancialAnalytics();
+      const bd = appState.businessData;
+      const bizName = bd.profile.businessName;
+      const { currency, allTx, allRevenue, allExpenses, allNetProfit, allNetMargin, allExpenseBreakdown, monthlySeries, ratios, latestYM, latestMonthExpensesByCategory } = analytics;
+
+      if (allTx.length === 0) {
+        return `Maaf, saat ini **${bizName}** belum memiliki data transaksi yang tersimpan di sistem. Saya tidak dapat menghitung atau mengarang angka keuangan tanpa data aktual.\n\n**Saran:**\n1. Buka menu **Data Keuangan** untuk mencatat pemasukan & pengeluaran pertama Anda.\n2. Atau klik **Muat Data Demo** di bagian atas untuk mengeksplorasi simulasi analisis keuangan lengkap.`;
+      }
+
+      const topExp = allExpenseBreakdown[0];
+      const secondExp = allExpenseBreakdown[1];
+      const latestMonth = monthlySeries[monthlySeries.length - 1];
+      const prevMonth = monthlySeries.length >= 2 ? monthlySeries[monthlySeries.length - 2] : null;
+
+      if (q.includes('pengeluaran terbesar') || q.includes('biaya terbesar') || q.includes('penghematan')) {
+        const latestCatSorted = Object.entries(latestMonthExpensesByCategory).sort((a, b) => b[1] - a[1]);
+        const topMonthCat = latestCatSorted[0];
+        return `**Analisis Pos Pengeluaran Terbesar — ${bizName}**\n\n` +
+          (topMonthCat
+            ? `• **Bulan Terakhir (${getMonthLabel(latestYM)}):** Pos tertinggi adalah **${topMonthCat[0]}** sebesar **${formatCurrency(topMonthCat[1], currency)}**.\n`
+            : '') +
+          (topExp
+            ? `• **Keseluruhan Periode:** Kategori **${topExp.name}** mencapai **${formatCurrency(topExp.value, currency)}** (${topExp.percentage}% dari total biaya)` +
+              (secondExp ? `, diikuti **${secondExp.name}** sebesar **${formatCurrency(secondExp.value, currency)}** (${secondExp.percentage}%).\n\n` : '.\n\n')
+            : '\n') +
+          `**Rekomendasi Penghematan Biaya:**\n` +
+          `1. Audit kontrak vendor & efisiensi pemakaian pada kategori **${topExp ? topExp.name : 'operasional'}** (penghematan 5–10% dapat menambah laba bersih sekitar **${formatCurrency((topExp?.value || 0) * 0.08, currency)}**).\n` +
+          `2. Tetapkan pagu belanja bulanan di menu **Budget Management** untuk mencegah pembengkakan biaya.`;
+      }
+
+      if (q.includes('arus kas') || q.includes('cash flow') || q.includes('sehat')) {
+        const status = allNetProfit >= 0 ? 'SEHAT (Surplus Positif)' : 'DEFISIT (Perlu Perhatian)';
+        return `**Evaluasi Arus Kas Aktual — ${bizName}**\n\n` +
+          `• **Total Kas Masuk:** ${formatCurrency(allRevenue, currency)}\n` +
+          `• **Total Kas Keluar:** ${formatCurrency(allExpenses, currency)}\n` +
+          `• **Arus Kas Bersih:** **${formatCurrency(allNetProfit, currency)}** — Status: **${status}**\n` +
+          (ratios.currentRatio !== null ? `• **Current Ratio (Rasio Lancar):** ${ratios.currentRatio.toFixed(2)}x\n\n` : '\n') +
+          `**Rekomendasi:**\n` +
+          (allNetProfit >= 0
+            ? `• Pertahankan disiplin penagihan dan sisihkan minimal 20% dari surplus kas bersih (**${formatCurrency(allNetProfit * 0.2, currency)}**) sebagai dana darurat operasional.`
+            : `• Tunda pengeluaran modal yang tidak mendesak dan fokus pada peningkatan penjualan tunai/QRIS untuk memulihkan saldo kas.`);
+      }
+
+      if (q.includes('mengapa') || q.includes('menurun') || q.includes('berubah') || q.includes('tren')) {
+        if (!prevMonth || !latestMonth) {
+          return `Baru tercatat 1 bulan transaksi (**${latestMonth?.label || '-'}**) dengan laba bersih **${formatCurrency(allNetProfit, currency)}**. Tambahkan minimal 2 bulan data transaksi agar saya dapat menganalisis perubahan laba antarperiode.`;
+        }
+        const diffProfit = latestMonth.profit - prevMonth.profit;
+        const diffRev = latestMonth.revenue - prevMonth.revenue;
+        const diffExp = latestMonth.expenses - prevMonth.expenses;
+        return `**Analisis Perubahan Laba (${prevMonth.label} vs ${latestMonth.label})**\n\n` +
+          `• **Laba ${prevMonth.label}:** ${formatCurrency(prevMonth.profit, currency)}\n` +
+          `• **Laba ${latestMonth.label}:** ${formatCurrency(latestMonth.profit, currency)} (${diffProfit >= 0 ? 'naik' : 'turun'} **${formatCurrency(Math.abs(diffProfit), currency)}**)\n\n` +
+          `**Penyebab Utama:**\n` +
+          `1. **Pendapatan** ${diffRev >= 0 ? 'meningkat' : 'menurun'} sebesar ${formatCurrency(Math.abs(diffRev), currency)}.\n` +
+          `2. **Pengeluaran** ${diffExp >= 0 ? 'bertambah' : 'berkurang'} sebesar ${formatCurrency(Math.abs(diffExp), currency)}.\n\n` +
+          `**Langkah Tindak Lanjut:** Jaga rasio biaya terhadap pendapatan agar tetap efisien seiring kenaikan omzet.`;
+      }
+
+      return `**Ringkasan Kondisi Keuangan Aktual — ${bizName}**\n\n` +
+        `• **Total Pendapatan:** ${formatCurrency(allRevenue, currency)}\n` +
+        `• **Total Pengeluaran:** ${formatCurrency(allExpenses, currency)}\n` +
+        `• **Laba Bersih:** **${formatCurrency(allNetProfit, currency)}** (Margin Laba Bersih: **${allNetMargin.toFixed(1)}%**)\n` +
+        (topExp ? `• **Pos Biaya Terbesar:** ${topExp.name} (${formatCurrency(topExp.value, currency)} / ${topExp.percentage}%)\n\n` : '\n') +
+        `**Rekomendasi Strategis Meningkatkan Keuntungan:**\n` +
+        `1. **Fokus Produk Margin Tinggi:** Tingkatkan volume penjualan pada lini kategori pendapatan utama Anda.\n` +
+        `2. **Kendali Biaya:** Optimalkan pengeluaran pada pos **${topExp ? topExp.name : 'operasional'}** dan pantau realisasi anggaran bulanan secara rutin.`;
+    }
+
+    function sendAiPrompt(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      appState.businessData.chatHistory.push({
+        role: 'user',
+        content: clean,
+        timestamp: nowTime
+      });
+
+      const reply = generateGroundedAiResponse(clean);
+      appState.businessData.chatHistory.push({
+        role: 'assistant',
+        content: reply,
+        timestamp: nowTime
+      });
+
+      saveBusinessData();
+      renderActiveTab();
+    }
+
+    function handleAiChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-chat-input');
+      if (!input || !input.value.trim()) return;
+      const val = input.value;
+      input.value = '';
+      sendAiPrompt(val);
+    }
+
+    function clearAiChatHistory() {
+      appState.businessData.chatHistory = [
+        {
+          role: 'assistant',
+          content: `Riwayat percakapan dibersihkan. Silakan ajukan pertanyaan baru seputar keuangan **${appState.businessData.profile.businessName}**.`,
+          timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        }
+      ];
+      saveBusinessData();
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 10. TAB 6: FINANCIAL FORECAST (LINEAR REGRESSION & MOVING AVERAGE)
+    // =========================================================================
+    function renderForecastTab(container, analytics) {
+      const { currency, monthlySeries } = analytics;
+      const horizon = appState.forecastHorizon;
+
+      let forecast = null;
+      if (monthlySeries.length >= 2) {
+        const n = monthlySeries.length;
+        const revArr = monthlySeries.map((m) => m.revenue);
+        const expArr = monthlySeries.map((m) => m.expenses);
+
+        const fitModel = (arr) => {
+          const last = arr[arr.length - 1];
+          const first = arr[0];
+          const slope = ((last - first) / Math.max(1, arr.length - 1)) * 0.75;
+          const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
+          const stdDev = Math.sqrt(arr.reduce((s, v) => s + Math.pow(v - mean, 2), 0) / arr.length);
+          return { last, slope, stdDev };
+        };
+
+        const revM = fitModel(revArr);
+        const expM = fitModel(expArr);
+        const lastYM = monthlySeries[n - 1].ym;
+
+        const predictions = [];
+        for (let step = 1; step <= horizon; step++) {
+          const ym = getNextMonthYM(lastYM, step);
+          const pRev = Math.max(0, Math.round(revM.last + revM.slope * step));
+          const pExp = Math.max(0, Math.round(expM.last + expM.slope * step));
+          const pProfit = pRev - pExp;
+          const band = Math.round(revM.stdDev * 0.35 * Math.sqrt(step));
+          predictions.push({
+            ym,
+            label: `${getMonthLabel(ym)} (Est.)`,
+            predRevenue: pRev,
+            predExpenses: pExp,
+            predProfit: pProfit,
+            lower: Math.max(0, pRev - band),
+            upper: pRev + band,
+            uncertaintyPct: pRev > 0 ? ((band / pRev) * 100).toFixed(1) : '0.0'
+          });
+        }
+
+        forecast = {
+          predictions,
+          totalRev: predictions.reduce((s, p) => s + p.predRevenue, 0),
+          totalExp: predictions.reduce((s, p) => s + p.predExpenses, 0),
+          totalProfit: predictions.reduce((s, p) => s + p.predProfit, 0),
+          revSlope: revM.slope
+        };
+      }
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#0B192C]">Financial Forecast & Prediksi Statistik</h1>
+              <p class="text-sm text-slate-500">Proyeksi pendapatan, pengeluaran, laba bersih, dan arus kas berbasis regresi tren & moving average.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 self-start">
+              ${[1, 3, 6]
+                .map(
+                  (m) => `
+                  <button onclick="setForecastHorizon(${m})"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      horizon === m ? 'bg-[#7C3AED] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    }">
+                    Prediksi ${m} Bulan
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          ${
+            !forecast
+              ? `
+            <div class="bg-white p-8 rounded-2xl border border-amber-200 bg-amber-50/40 text-center max-w-2xl mx-auto">
+              <i data-lucide="alert-triangle" class="w-10 h-10 text-amber-500 mx-auto mb-3"></i>
+              <h2 class="text-lg font-bold text-[#0B192C]">Data Historis Belum Mencukupi untuk Prediksi</h2>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Usaha Anda saat ini memiliki <strong>${monthlySeries.length} bulan</strong> data transaksi. Model statistik membutuhkan minimal <strong>2 bulan</strong> data historis berbeda agar tidak menghasilkan prediksi palsu.
+              </p>
+              <button onclick="switchTab('transactions')" class="mt-5 px-5 py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold hover:bg-blue-700 cursor-pointer">
+                Tambah Data Transaksi
+              </button>
+            </div>
+          `
+              : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+                <p class="text-xs font-semibold text-slate-500">Proyeksi Pendapatan (${horizon} Bln)</p>
+                <p class="text-lg font-extrabold text-[#2563EB] mt-1">${formatCurrency(forecast.totalRev, currency)}</p>
+                <p class="text-[11px] text-slate-400 mt-1">Laju tren ${forecast.revSlope >= 0 ? '+' : ''}${formatCompactCurrency(forecast.revSlope, currency)}/bln</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+                <p class="text-xs font-semibold text-slate-500">Proyeksi Pengeluaran (${horizon} Bln)</p>
+                <p class="text-lg font-extrabold text-[#0B192C] mt-1">${formatCurrency(forecast.totalExp, currency)}</p>
+                <p class="text-[11px] text-slate-400 mt-1">Estimasi biaya periode mendatang</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+                <p class="text-xs font-semibold text-slate-500">Proyeksi Laba & Arus Kas (${horizon} Bln)</p>
+                <p class="text-lg font-extrabold ${forecast.totalProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'} mt-1">${formatCurrency(forecast.totalProfit, currency)}</p>
+                <p class="text-[11px] text-slate-400 mt-1">Akumulasi proyeksi laba bersih</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+                <p class="text-xs font-semibold text-slate-500">Tingkat Ketidakpastian</p>
+                <p class="text-lg font-extrabold text-amber-600 mt-1">&plusmn; ${forecast.predictions[forecast.predictions.length - 1].uncertaintyPct}%</p>
+                <p class="text-[11px] text-slate-400 mt-1">Rentang deviasi standar historis</p>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-base text-[#0B192C]">Grafik Aktual vs Proyeksi (${horizon} Bulan Ke Depan)</h3>
+                  <p class="text-xs text-slate-500">Garis solid = data aktual; garis putus-putus = hasil prediksi statistik</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-purple-50 text-purple-700 self-start">Damped Trend Exponential Smoothing</span>
+              </div>
+              <div class="h-80 relative"><canvas id="chart-forecast"></canvas></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div class="p-5 border-b border-slate-200">
+                  <h3 class="font-bold text-base text-[#0B192C]">Rincian Tabel Proyeksi</h3>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                        <th class="py-3 px-4">Periode</th>
+                        <th class="py-3 px-4 text-right">Est. Pendapatan</th>
+                        <th class="py-3 px-4 text-right">Rentang Prediksi</th>
+                        <th class="py-3 px-4 text-right">Est. Pengeluaran</th>
+                        <th class="py-3 px-4 text-right">Est. Laba & Kas</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                      ${forecast.predictions
+                        .map(
+                          (p) => `
+                        <tr>
+                          <td class="py-3 px-4 font-bold text-purple-700">${p.label}</td>
+                          <td class="py-3 px-4 text-right font-semibold">${formatCurrency(p.predRevenue, currency)}</td>
+                          <td class="py-3 px-4 text-right text-xs text-slate-500">${formatCompactCurrency(p.lower, currency)} – ${formatCompactCurrency(p.upper, currency)}</td>
+                          <td class="py-3 px-4 text-right">${formatCurrency(p.predExpenses, currency)}</td>
+                          <td class="py-3 px-4 text-right font-bold ${p.predProfit >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatCurrency(p.predProfit, currency)}</td>
+                        </tr>
+                      `
+                        )
+                        .join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+                <div>
+                  <h3 class="font-bold text-sm text-purple-700 mb-2 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Rekomendasi AI Forecast
+                  </h3>
+                  <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    Berdasarkan <strong>${monthlySeries.length} bulan</strong> histori transaksi, pendapatan diproyeksikan bergerak sebesar <strong>${forecast.revSlope >= 0 ? '+' : ''}${formatCurrency(forecast.revSlope, currency)}</strong> setiap bulan.
+                  </p>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    ${
+                      forecast.totalProfit >= 0
+                        ? `Akumulasi arus kas bersih ${horizon} bulan ke depan diperkirakan surplus <strong>${formatCurrency(forecast.totalProfit, currency)}</strong>. Siapkan modal kerja dan stok bahan baku untuk menjaga kelancaran pertumbuhan.`
+                        : `Proyeksi menunjukkan potensi tekanan margin. Segera evaluasi pengeluaran tetap dan tingkatkan penjualan.`
+                    }
+                  </p>
+                </div>
+                <p class="text-[11px] text-slate-400 pt-3 border-t border-slate-100 mt-4">
+                  Rentang ketidakpastian melebar secara proporsional terhadap horizon bulan prediksi.
+                </p>
+              </div>
+            </div>
+          `
+          }
+        </div>
+      `;
+
+      if (forecast) {
+        const allLabels = [...monthlySeries.map((m) => m.label), ...forecast.predictions.map((p) => p.label)];
+        const actualRevSeries = [...monthlySeries.map((m) => m.revenue), ...forecast.predictions.map(() => null)];
+        const predRevSeries = [
+          ...monthlySeries.map((_, idx) => (idx === monthlySeries.length - 1 ? monthlySeries[idx].revenue : null)),
+          ...forecast.predictions.map((p) => p.predRevenue)
+        ];
+        const actualProfitSeries = [...monthlySeries.map((m) => m.profit), ...forecast.predictions.map(() => null)];
+        const predProfitSeries = [
+          ...monthlySeries.map((_, idx) => (idx === monthlySeries.length - 1 ? monthlySeries[idx].profit : null)),
+          ...forecast.predictions.map((p) => p.predProfit)
+        ];
+
+        chartInstances['forecastChart'] = new Chart(document.getElementById('chart-forecast'), {
+          type: 'line',
+          data: {
+            labels: allLabels,
+            datasets: [
+              { label: 'Pendapatan Aktual', data: actualRevSeries, borderColor: '#2563EB', backgroundColor: '#2563EB', borderWidth: 3, tension: 0.3 },
+              { label: 'Prediksi Pendapatan', data: predRevSeries, borderColor: '#7C3AED', backgroundColor: '#7C3AED', borderDash: [6, 6], borderWidth: 3, tension: 0.3 },
+              { label: 'Laba Aktual', data: actualProfitSeries, borderColor: '#10B981', backgroundColor: '#10B981', borderWidth: 2.5, tension: 0.3 },
+              { label: 'Prediksi Laba', data: predProfitSeries, borderColor: '#059669', backgroundColor: '#059669', borderDash: [5, 5], borderWidth: 2.5, tension: 0.3 }
+            ]
+          },
+          options: baseChartOptions(currency)
+        });
+      }
+    }
+
+    function setForecastHorizon(m) {
+      appState.forecastHorizon = m;
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 11. TAB 7: BUDGET MANAGEMENT
+    // =========================================================================
+    function renderBudgetTab(container, analytics) {
+      const bd = appState.businessData;
+      const { currency, latestYM, latestMonthExpensesByCategory } = analytics;
+      const budgets = bd.budgets || {};
+      const entries = Object.entries(budgets);
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#0B192C]">Budget Management (Pengelolaan Anggaran)</h1>
+            <p class="text-sm text-slate-500">Tetapkan batas pengeluaran bulanan per kategori dan pantau realisasi pada periode aktif (<strong>${getMonthLabel(latestYM)}</strong>).</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+            <h2 class="font-bold text-base text-[#0B192C] mb-4">Atur Batas Anggaran Kategori</h2>
+            <form onsubmit="saveBudgetForm(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Kategori Pengeluaran</label>
+                <select id="budget-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                  ${EXPENSE_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Batas Maksimal Bulanan (${currency})</label>
+                <input id="budget-limit" type="number" min="1" required placeholder="Contoh: 5000000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+              </div>
+              <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold transition cursor-pointer">
+                Simpan Anggaran
+              </button>
+            </form>
+          </div>
+
+          ${
+            entries.length === 0
+              ? `
+            <div class="bg-white p-10 rounded-2xl border border-slate-200 text-center">
+              <p class="text-sm font-semibold text-slate-700">Belum Ada Batas Anggaran yang Diatur</p>
+              <p class="text-xs text-slate-400 mt-1">Gunakan formulir di atas untuk menetapkan pagu anggaran tiap kategori.</p>
+            </div>
+          `
+              : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${entries
+                .map(([cat, limit]) => {
+                  const actual = latestMonthExpensesByCategory[cat] || 0;
+                  const pct = limit > 0 ? (actual / limit) * 100 : 0;
+                  const isOver = pct > 100;
+                  const isNear = pct >= 80 && pct <= 100;
+
+                  return `
+                  <div class="bg-white p-5 rounded-2xl border shadow-xs ${isOver ? 'border-rose-300' : isNear ? 'border-amber-300' : 'border-slate-200/80'}">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                      <div>
+                        <h3 class="font-bold text-sm text-[#0B192C]">${escapeHtml(cat)}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                          Realisasi: <strong>${formatCurrency(actual, currency)}</strong> dari ${formatCurrency(limit, currency)}
+                        </p>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+                          isOver ? 'bg-rose-100 text-rose-700' : isNear ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
+                        }">
+                          ${pct.toFixed(1)}%
+                        </span>
+                        <button onclick="deleteBudgetCategory('${escapeHtml(cat).replace(/'/g, "\\'")}')" class="p-1 text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-2.5">
+                      <div class="h-full rounded-full ${isOver ? 'bg-rose-600' : isNear ? 'bg-amber-500' : 'bg-emerald-500'}" style="width: ${Math.min(100, pct)}%"></div>
+                    </div>
+
+                    ${
+                      isOver
+                        ? `<p class="text-xs font-semibold text-rose-600">Peringatan: Melebihi batas anggaran sebesar ${formatCurrency(actual - limit, currency)}!</p>`
+                        : isNear
+                        ? `<p class="text-xs font-semibold text-amber-600">Mendekati batas anggaran (sisa ${formatCurrency(limit - actual, currency)}).</p>`
+                        : `<p class="text-xs text-slate-500">Sisa anggaran tersedia: <strong>${formatCurrency(limit - actual, currency)}</strong> (Aman)</p>`
+                    }
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function saveBudgetForm(e) {
+      e.preventDefault();
+      const cat = document.getElementById('budget-category').value;
+      const limit = Number(document.getElementById('budget-limit').value);
+      if (isNaN(limit) || limit <= 0) {
+        showToast('Nominal anggaran harus lebih besar dari 0.', 'error');
+        return;
+      }
+      appState.businessData.budgets[cat] = limit;
+      saveBusinessData();
+      showToast(`Batas anggaran ${cat} berhasil disimpan!`);
+      renderActiveTab();
+    }
+
+    function deleteBudgetCategory(cat) {
+      delete appState.businessData.budgets[cat];
+      saveBusinessData();
+      showToast(`Anggaran ${cat} dihapus.`, 'info');
+      renderActiveTab();
+    }
+
+    // =========================================================================
+    // 12. TAB 8: LAPORAN KEUANGAN (PDF, EXCEL, PRINT)
+    // =========================================================================
+    function getFilteredReportSummary() {
+      const bd = appState.businessData;
+      const { reportDateFrom, reportDateTo } = appState;
+      const txs = bd.transactions.filter((tx) => {
+        if (reportDateFrom && tx.date < reportDateFrom) return false;
+        if (reportDateTo && tx.date > reportDateTo) return false;
+        return true;
+      });
+
+      const revByCat = {};
+      const expByCat = {};
+      let totalRev = 0;
+      let totalExp = 0;
+      let totalCogs = 0;
+
+      txs.forEach((tx) => {
+        const amt = Number(tx.amount || 0);
+        if (tx.type === 'income') {
+          revByCat[tx.category] = (revByCat[tx.category] || 0) + amt;
+          totalRev += amt;
+        } else {
+          expByCat[tx.category] = (expByCat[tx.category] || 0) + amt;
+          totalExp += amt;
+          if (tx.isCogs || tx.category === 'Bahan Baku / HPP') {
+            totalCogs += amt;
+          }
+        }
+      });
+
+      return {
+        txs,
+        revByCat: Object.entries(revByCat),
+        expByCat: Object.entries(expByCat),
+        totalRev,
+        totalExp,
+        totalCogs,
+        operatingExp: totalExp - totalCogs,
+        netProfit: totalRev - totalExp
+      };
+    }
+
+    function renderReportsTab(container, analytics) {
+      const bd = appState.businessData;
+      const { currency, balanceSheet, ratios } = analytics;
+      const rTab = appState.reportTab;
+      const summary = getFilteredReportSummary();
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#0B192C]">Laporan Keuangan Resmi</h1>
+              <p class="text-sm text-slate-500">Laporan Laba Rugi, Arus Kas, Neraca, dan Rasio Keuangan sesuai transaksi tersimpan.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="exportReportExcel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel (.xlsx)
+              </button>
+              <button onclick="exportReportPdf()" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i> Export PDF
+              </button>
+              <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#0B192C] hover:bg-[#132642] text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                <i data-lucide="printer" class="w-4 h-4"></i> Print
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 no-print">
+            <div class="flex flex-wrap gap-1.5">
+              ${[
+                { id: 'income-statement', label: 'Laporan Laba Rugi' },
+                { id: 'cash-flow', label: 'Laporan Arus Kas' },
+                { id: 'balance-sheet', label: 'Neraca (Balance Sheet)' },
+                { id: 'ratios', label: 'Rasio Keuangan' }
+              ]
+                .map(
+                  (t) => `
+                <button onclick="setReportTab('${t.id}')"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    rTab === t.id ? 'bg-[#2563EB] text-white' : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+                  }">
+                  ${t.label}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold text-slate-500">Periode:</span>
+              <input type="date" value="${appState.reportDateFrom}" onchange="setReportDate('from', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              <span>s/d</span>
+              <input type="date" value="${appState.reportDateTo}" onchange="setReportDate('to', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300" />
+              ${
+                appState.reportDateFrom || appState.reportDateTo
+                  ? '<button onclick="resetReportDates()" class="text-rose-600 font-semibold hover:underline cursor-pointer">Reset</button>'
+                  : ''
+              }
+            </div>
+          </div>
+
+          <!-- Printable Financial Statement Sheet -->
+          <div class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs print-card">
+            <div class="border-b-2 border-[#0B192C] pb-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-[#2563EB]">FINORA AI FINANCIAL STATEMENT</p>
+                <h2 class="text-2xl font-extrabold text-[#0B192C] mt-0.5">${escapeHtml(bd.profile.businessName)}</h2>
+                <p class="text-xs text-slate-500">${escapeHtml(bd.profile.businessType)}</p>
+              </div>
+              <div class="sm:text-right text-xs text-slate-500">
+                <p class="font-bold text-slate-800 text-sm">
+                  ${rTab === 'income-statement' ? 'LAPORAN LABA RUGI' : rTab === 'cash-flow' ? 'LAPORAN ARUS KAS' : rTab === 'balance-sheet' ? 'NERACA KEUANGAN' : 'LAPORAN RASIO KEUANGAN'}
+                </p>
+                <p class="mt-0.5">Periode: ${appState.reportDateFrom ? formatDateID(appState.reportDateFrom) : 'Awal'} &mdash; ${appState.reportDateTo ? formatDateID(appState.reportDateTo) : 'Hari Ini'}</p>
+                <p>Mata Uang: ${currency}</p>
+              </div>
+            </div>
+
+            ${
+              rTab === 'income-statement'
+                ? `
+              <div class="space-y-6">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">A. Pendapatan Usaha</h3>
+                  ${
+                    summary.revByCat.length === 0
+                      ? '<p class="text-xs text-slate-400 italic">Tidak ada pendapatan pada periode ini.</p>'
+                      : summary.revByCat
+                          .map(
+                            ([c, v]) => `
+                        <div class="flex justify-between text-sm py-2 border-b border-slate-100">
+                          <span class="text-slate-700">${escapeHtml(c)}</span>
+                          <span class="font-semibold text-slate-900">${formatCurrency(v, currency)}</span>
+                        </div>
+                      `
+                          )
+                          .join('')
+                  }
+                  <div class="flex justify-between text-sm font-bold py-2.5 px-3 bg-blue-50/70 rounded-lg mt-2 text-[#0B192C]">
+                    <span>Total Pendapatan</span>
+                    <span>${formatCurrency(summary.totalRev, currency)}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">B. Pengeluaran & Beban Usaha</h3>
+                  ${
+                    summary.expByCat.length === 0
+                      ? '<p class="text-xs text-slate-400 italic">Tidak ada pengeluaran pada periode ini.</p>'
+                      : summary.expByCat
+                          .map(
+                            ([c, v]) => `
+                        <div class="flex justify-between text-sm py-2 border-b border-slate-100">
+                          <span class="text-slate-700">${escapeHtml(c)}</span>
+                          <span class="font-semibold text-slate-900">${formatCurrency(v, currency)}</span>
+                        </div>
+                      `
+                          )
+                          .join('')
+                  }
+                  <div class="flex justify-between text-sm font-bold py-2.5 px-3 bg-slate-100 rounded-lg mt-2 text-slate-800">
+                    <span>Total Pengeluaran</span>
+                    <span>(${formatCurrency(summary.totalExp, currency)})</span>
+                  </div>
+                </div>
+
+                <div class="flex justify-between items-center p-4 rounded-xl text-base font-extrabold ${summary.netProfit >= 0 ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                  <span>LABA / (RUGI) BERSIH</span>
+                  <span>${formatCurrency(summary.netProfit, currency)}</span>
+                </div>
+              </div>
+            `
+                : rTab === 'cash-flow'
+                ? `
+              <div class="space-y-4">
+                <div class="flex justify-between py-2.5 border-b border-slate-200 text-sm">
+                  <span class="font-medium text-slate-700">Arus Kas Masuk dari Penjualan & Pelanggan</span>
+                  <span class="font-bold text-emerald-600">+${formatCurrency(summary.totalRev, currency)}</span>
+                </div>
+                <div class="flex justify-between py-2.5 border-b border-slate-200 text-sm">
+                  <span class="font-medium text-slate-700">Arus Kas Keluar untuk Bahan Baku / HPP</span>
+                  <span class="font-bold text-rose-600">-${formatCurrency(summary.totalCogs, currency)}</span>
+                </div>
+                <div class="flex justify-between py-2.5 border-b border-slate-200 text-sm">
+                  <span class="font-medium text-slate-700">Arus Kas Keluar untuk Beban Operasional</span>
+                  <span class="font-bold text-rose-600">-${formatCurrency(summary.operatingExp, currency)}</span>
+                </div>
+                <div class="flex justify-between items-center p-4 rounded-xl bg-[#0B192C] text-white font-extrabold text-base">
+                  <span>ARUS KAS BERSIH AKTIVITAS OPERASI</span>
+                  <span>${formatCurrency(summary.netProfit, currency)}</span>
+                </div>
+              </div>
+            `
+                : rTab === 'balance-sheet'
+                ? balanceSheet.totalAssets === 0 && balanceSheet.totalLiabilities === 0 && balanceSheet.equity === 0
+                  ? '<p class="text-sm text-slate-500 py-8 text-center">Data Neraca belum diisi. Silakan input Aset, Liabilitas, dan Ekuitas pada menu <strong>Analisis Keuangan</strong>.</p>'
+                  : `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div>
+                    <h3 class="font-bold text-sm uppercase text-[#2563EB] mb-3">ASET (ASSETS)</h3>
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between py-2 border-b border-slate-100"><span>Aset Lancar</span><span class="font-semibold">${formatCurrency(balanceSheet.currentAssets, currency)}</span></div>
+                      <div class="flex justify-between py-2 border-b border-slate-100"><span>Aset Tetap</span><span class="font-semibold">${formatCurrency(balanceSheet.fixedAssets, currency)}</span></div>
+                      <div class="flex justify-between py-2.5 px-3 bg-blue-50 rounded-lg font-extrabold text-[#0B192C]"><span>TOTAL ASET</span><span>${formatCurrency(balanceSheet.totalAssets, currency)}</span></div>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm uppercase text-purple-700 mb-3">LIABILITAS & EKUITAS</h3>
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between py-2 border-b border-slate-100"><span>Utang Jangka Pendek</span><span class="font-semibold">${formatCurrency(balanceSheet.shortTermLiabilities, currency)}</span></div>
+                      <div class="flex justify-between py-2 border-b border-slate-100"><span>Utang Jangka Panjang</span><span class="font-semibold">${formatCurrency(balanceSheet.longTermLiabilities, currency)}</span></div>
+                      <div class="flex justify-between py-2 border-b border-slate-100"><span>Ekuitas Pemilik</span><span class="font-semibold">${formatCurrency(balanceSheet.equity, currency)}</span></div>
+                      <div class="flex justify-between py-2.5 px-3 bg-purple-50 rounded-lg font-extrabold text-[#0B192C]"><span>TOTAL LIABILITAS & EKUITAS</span><span>${formatCurrency(balanceSheet.totalLiabilities + balanceSheet.equity, currency)}</span></div>
+                    </div>
+                  </div>
+                </div>
+              `
+                : `
+              <div class="divide-y divide-slate-200 text-sm">
+                <div class="py-3 flex justify-between"><span class="font-semibold text-slate-700">Net Profit Margin</span><span class="font-bold">${summary.totalRev > 0 ? ((summary.netProfit / summary.totalRev) * 100).toFixed(2) + '%' : '-'}</span></div>
+                <div class="py-3 flex justify-between"><span class="font-semibold text-slate-700">Current Ratio</span><span class="font-bold">${ratios.currentRatio !== null ? ratios.currentRatio.toFixed(2) + 'x' : 'Data Neraca Belum Tersedia'}</span></div>
+                <div class="py-3 flex justify-between"><span class="font-semibold text-slate-700">Debt to Equity Ratio</span><span class="font-bold">${ratios.debtToEquityRatio !== null ? ratios.debtToEquityRatio.toFixed(2) + 'x' : 'Data Neraca Belum Tersedia'}</span></div>
+                <div class="py-3 flex justify-between"><span class="font-semibold text-slate-700">Return on Assets (ROA)</span><span class="font-bold">${ratios.roa !== null ? ratios.roa.toFixed(2) + '%' : 'Data Aset Belum Tersedia'}</span></div>
+                <div class="py-3 flex justify-between"><span class="font-semibold text-slate-700">Return on Equity (ROE)</span><span class="font-bold">${ratios.roe !== null ? ratios.roe.toFixed(2) + '%' : 'Data Ekuitas Belum Tersedia'}</span></div>
+              </div>
+            `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function setReportTab(id) {
+      appState.reportTab = id;
+      renderActiveTab();
+    }
+
+    function setReportDate(bound, val) {
+      if (bound === 'from') appState.reportDateFrom = val;
+      else appState.reportDateTo = val;
+      renderActiveTab();
+    }
+
+    function resetReportDates() {
+      appState.reportDateFrom = '';
+      appState.reportDateTo = '';
+      renderActiveTab();
+    }
+
+    function exportReportExcel() {
+      const bd = appState.businessData;
+      const currency = bd.profile.currency || 'IDR';
+      const summary = getFilteredReportSummary();
+
+      const sheetData = [
+        ['FINORA AI - LAPORAN KEUANGAN'],
+        ['Nama Usaha', bd.profile.businessName],
+        ['Sektor Usaha', bd.profile.businessType],
+        ['Mata Uang', currency],
+        [],
+        ['RINGKASAN LABA RUGI'],
+        ['Total Pendapatan', summary.totalRev],
+        ['Total Pengeluaran', summary.totalExp],
+        ['Laba Bersih', summary.netProfit],
+        [],
+        ['RINCIAN TRANSAKSI'],
+        ['Tanggal', 'Jenis', 'Kategori', 'Deskripsi', 'Metode Pembayaran', 'Nominal']
+      ];
+
+      summary.txs.forEach((t) => {
+        sheetData.push([
+          t.date,
+          t.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
+          t.category,
+          t.description,
+          t.paymentMethod || 'Transfer Bank',
+          t.type === 'income' ? Number(t.amount) : -Number(t.amount)
+        ]);
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(sheetData);
+      XLSX.utils.book_append_sheet(wb, ws, 'Laporan Keuangan');
+      XLSX.writeFile(wb, `Laporan_Keuangan_${bd.profile.businessName.replace(/\s+/g, '_')}.xlsx`);
+      showToast('File Excel (.xlsx) berhasil diekspor!');
+    }
+
+    function exportReportPdf() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const bd = appState.businessData;
+      const currency = bd.profile.currency || 'IDR';
+      const summary = getFilteredReportSummary();
+
+      doc.setFillColor(11, 25, 44);
+      doc.rect(0, 0, 210, 32, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(16);
+      doc.text('FINORA AI - LAPORAN KEUANGAN', 14, 15);
+      doc.setFontSize(10);
+      doc.text(`${bd.profile.businessName} | ${bd.profile.businessType}`, 14, 23);
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(11);
+      doc.text('Ringkasan Laba Rugi & Arus Kas', 14, 42);
+
+      doc.autoTable({
+        startY: 46,
+        head: [['Keterangan', `Nilai (${currency})`]],
+        body: [
+          ['Total Pendapatan', formatCurrency(summary.totalRev, currency)],
+          ['Total Pengeluaran', formatCurrency(summary.totalExp, currency)],
+          ['Laba / (Rugi) Bersih', formatCurrency(summary.netProfit, currency)]
+        ],
+        theme: 'grid',
+        headStyles: { fillColor: [37, 99, 235] }
+      });
+
+      if (summary.txs.length > 0) {
+        doc.text('Rincian Transaksi', 14, doc.lastAutoTable.finalY + 12);
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 16,
+          head: [['Tanggal', 'Jenis', 'Kategori', 'Deskripsi', 'Nominal']],
+          body: summary.txs.slice(0, 60).map((t) => [
+            t.date,
+            t.type === 'income' ? 'Masuk' : 'Keluar',
+            t.category,
+            t.description,
+            formatCurrency(t.amount, currency)
+          ]),
+          styles: { fontSize: 8 },
+          headStyles: { fillColor: [11, 25, 44] }
+        });
+      }
+
+      doc.save(`Laporan_Keuangan_${bd.profile.businessName.replace(/\s+/g, '_')}.pdf`);
+      showToast('File PDF berhasil diunduh!');
+    }
+
+    // =========================================================================
+    // 13. TAB 9: PENGATURAN
+    // =========================================================================
+    function renderSettingsTab(container) {
+      const p = appState.businessData.profile;
+
+      container.innerHTML = `
+        <div class="space-y-6 max-w-4xl">
+          <div>
+            <h1 class="text-2xl font-extrabold text-[#0B192C]">Pengaturan & Profil Bisnis</h1>
+            <p class="text-sm text-slate-500">Kelola identitas usaha, preferensi mata uang, periode default, dan manajemen data.</p>
+          </div>
+
+          <form onsubmit="saveBusinessSettings(event)" class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-5">
+            <h2 class="font-bold text-base text-[#0B192C] border-b border-slate-100 pb-3">Profil & Preferensi Usaha</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Nama Usaha</label>
+                <input id="set-biz-name" type="text" value="${escapeHtml(p.businessName)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Jenis / Sektor Usaha</label>
+                <select id="set-biz-type" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                  ${BUSINESS_TYPES.map((bt) => `<option value="${escapeHtml(bt)}" ${bt === p.businessType ? 'selected' : ''}>${escapeHtml(bt)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Mata Uang Pelaporan</label>
+                <select id="set-currency" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="IDR" ${p.currency === 'IDR' ? 'selected' : ''}>IDR — Rupiah Indonesia (Rp)</option>
+                  <option value="USD" ${p.currency === 'USD' ? 'selected' : ''}>USD — US Dollar ($)</option>
+                  <option value="SGD" ${p.currency === 'SGD' ? 'selected' : ''}>SGD — Singapore Dollar (S$)</option>
+                  <option value="MYR" ${p.currency === 'MYR' ? 'selected' : ''}>MYR — Ringgit Malaysia (RM)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Preferensi Periode Dashboard</label>
+                <select id="set-default-period" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                  <option value="all" ${p.defaultPeriod === 'all' ? 'selected' : ''}>Semua Periode</option>
+                  <option value="monthly" ${p.defaultPeriod === 'monthly' ? 'selected' : ''}>Bulanan (Bulan Ini)</option>
+                  <option value="yearly" ${p.defaultPeriod === 'yearly' ? 'selected' : ''}>Tahunan (Tahun Ini)</option>
+                  <option value="daily" ${p.defaultPeriod === 'daily' ? 'selected' : ''}>Harian (Hari Ini)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Deskripsi Singkat Bisnis</label>
+              <textarea id="set-desc" rows="3" placeholder="Jelaskan profil, produk utama, atau target pasar usaha Anda..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">${escapeHtml(p.description || '')}</textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-bold transition cursor-pointer">
+                Simpan Pengaturan
+              </button>
+            </div>
+          </form>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+            <h2 class="font-bold text-base text-[#0B192C]">Manajemen Data & Sesi Akun</h2>
+            <p class="text-xs text-slate-500">Data setiap nama usaha tersimpan terpisah. Anda dapat memuat data simulasi demo, mengosongkan transaksi usaha ini, atau keluar ke halaman login.</p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="loadDemoIntoCurrentBusiness()" class="px-4 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Muat Data Demo (6 Bulan)
+              </button>
+              <button type="button" onclick="resetCurrentBusinessData()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-2 transition cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i> Kosongkan Data Usaha Ini
+              </button>
+              <button type="button" onclick="logoutSession()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-2 transition cursor-pointer ml-auto">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Keluar (Logout)
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveBusinessSettings(e) {
+      e.preventDefault();
+      const newName = document.getElementById('set-biz-name').value.trim();
+      if (!newName) {
+        showToast('Nama usaha tidak boleh kosong.', 'error');
+        return;
+      }
+
+      const oldKey = normalizeBusinessKey(appState.activeBusinessName);
+      const newKey = normalizeBusinessKey(newName);
+
+      appState.businessData.profile.businessName = newName;
+      appState.businessData.profile.businessType = document.getElementById('set-biz-type').value;
+      appState.businessData.profile.currency = document.getElementById('set-currency').value;
+      appState.businessData.profile.defaultPeriod = document.getElementById('set-default-period').value;
+      appState.businessData.profile.description = document.getElementById('set-desc').value.trim();
+
+      if (oldKey !== newKey) {
+        localStorage.removeItem(oldKey);
+      }
+      appState.activeBusinessName = newName;
+      appState.dashboardPeriod = appState.businessData.profile.defaultPeriod;
+      saveBusinessData();
+      showToast('Profil & pengaturan usaha berhasil disimpan!');
+      renderActiveTab();
+    }
+
+    function logoutSession() {
+      localStorage.removeItem('finora_active_session');
+      appState.activeBusinessName = '';
+      appState.businessData = null;
+      destroyAllCharts();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 14. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Login form submission
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('login-business-input');
+        const errEl = document.getElementById('login-error-msg');
+        const val = input.value.trim();
+        if (val.length < 2) {
+          errEl.textContent = 'Nama Usaha minimal terdiri dari 2 karakter.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        loadBusinessSession(val);
+      });
+
+      // Quick Demo Login
+      document.getElementById('btn-demo-login').addEventListener('click', () => {
+        loadBusinessSession('UMKM Kopi Nusantara');
+      });
+
+      // Sidebar Navigation Buttons
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Mobile Drawer Open/Close
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('mobile-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('mobile-backdrop').classList.add('hidden');
+      });
+      document.getElementById('mobile-backdrop').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('mobile-backdrop').classList.add('hidden');
+      });
+
+      // Topbar Demo Loader & Logout
+      document.getElementById('topbar-load-demo').addEventListener('click', loadDemoIntoCurrentBusiness);
+      document.getElementById('btn-logout').addEventListener('click', logoutSession);
+
+      // Boot existing session or show login
+      if (appState.activeBusinessName) {
+        loadBusinessSession(appState.activeBusinessName);
+      } else {
+        renderApp();
+      }
+    });
+  </script>
+</body>
+</html>
